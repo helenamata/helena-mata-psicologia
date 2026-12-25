@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Helena Mata | Psicología. Psicología clínica, terapia cognitivo-conductual, ACT y recursos de estimulación cognitiva.">
+
+<title>Helena Mata | Psicología</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #20221f;
+  --muted: #77786f;
+  --cream: #f7f5ef;
+  --paper: #fffefa;
+  --olive: #777b62;
+  --line: #e5e2d9;
+  --gold: #aa9366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background: rgba(247,245,239,.94);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: var(--olive);
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.nav-links a:hover {
+  color: var(--olive);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 60px;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--olive);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  margin: 28px 0;
+  letter-spacing: -2px;
+}
+
+h1 em {
+  color: var(--olive);
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  padding: 15px 27px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.button:hover {
+  background: var(--olive);
+  transform: translateY(-2px);
+}
+
+.hero-art {
+  min-height: 450px;
+  background:
+    linear-gradient(145deg, rgba(65,68,53,.12), rgba(65,68,53,.02)),
+    #d9d8ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art::before {
+  content: "";
+  width: 280px;
+  height: 380px;
+  border: 1px solid rgba(255,255,255,.8);
+  position: absolute;
+  transform: rotate(12deg);
+}
+
+.art-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: #555847;
+  text-align: center;
+  z-index: 1;
+}
+
+.art-text small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 15px;
+}
+
+/* INTRO */
+
+.intro {
+  background: var(--paper);
+  padding: 110px 0;
+  text-align: center;
+}
+
+.intro h2 {
+  font-size: clamp(34px, 5vw, 52px);
+  max-width: 750px;
+  margin: 25px auto;
+}
+
+.intro p {
+  max-width: 660px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* SECTIONS */
+
+section.content-section {
+  padding: 105px 0;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  font-size: clamp(38px, 5vw, 55px);
+  margin-top: 18px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--paper);
+  padding: 38px 30px;
+  border: 1px solid var(--line);
+  min-height: 270px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.card-number {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  font-size: 26px;
+  margin: 28px 0 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* APPROACH */
+
+.approach {
+  background: #e9e8df;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.approach h2 {
+  font-size: clamp(40px, 5vw, 60px);
+  margin-top: 20px;
+}
+
+.approach-copy p {
+  color: #64665d;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.approach-list {
+  list-style: none;
+  margin-top: 28px;
+}
+
+.approach-list li {
+  border-bottom: 1px solid rgba(50,50,40,.16);
+  padding: 15px 0;
+  font-size: 13px;
+}
+
+/* PROFILE */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.profile-panel {
+  background: #d9d8ca;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.profile-panel span {
+  font-family: 'Playfair Display', serif;
+  font-size: 45px;
+  color: #555847;
+}
+
+.profile-copy h2 {
+  font-size: 48px;
+  margin: 20px 0;
+}
+
+.profile-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* RESOURCES */
+
+.resources {
+  background: var(--paper);
+}
+
+.resource-box {
+  border: 1px solid var(--line);
+  padding: 45px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.resource-box h3 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.resource-box p {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 570px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 110px 0;
+}
+
+.contact .eyebrow {
+  color: #c4b18c;
+}
+
+.contact h2 {
+  font-size: clamp(40px, 6vw, 65px);
+  margin: 25px auto;
+  max-width: 750px;
+}
+
+.contact p {
+  color: #c5c4bc;
+  font-size: 14px;
+  max-width: 550px;
+  margin: 0 auto 30px;
+}
+
+.contact .button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.contact .button:hover {
+  background: #d9d8ca;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--ink);
+  color: #aaa99f;
+  border-top: 1px solid #44453f;
+  padding: 30px 0;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .nav-links {
+    gap: 12px;
+    font-size: 9px;
+  }
+
+  .hero,
+  .approach-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero-art {
+    min-height: 300px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+
+  section.content-section {
+    padding: 75px 0;
+  }
+}
+
+@media(max-width: 480px) {
+  nav {
+    min-height: 70px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    gap: 9px;
+    letter-spacing: .5px;
+    font-size: 8px;
+  }
+
+  .container {
+    width: 90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#inicio">Helena <span>Mata.</span></a>
+
+      <div class="nav-links">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="container hero" id="inicio">
+
+  <div>
+    <div class="eyebrow">Psicología · Ciencia · Bienestar</div>
+
+    <h1>
+      Comprender<br>
+      para <em>transformar.</em>
+    </h1>
+
+    <p class="hero-description">
+      Un espacio dedicado a la comprensión del comportamiento,
+      los procesos cognitivos y el bienestar psicológico desde
+      una perspectiva científica, contextual y humana.
+    </p>
+
+    <a href="#enfoque" class="button">Explorar el enfoque</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-text">
+      HELENA MATA
+      <small>Psicología</small>
+    </div>
+  </div>
+
+</section>
+
+<section class="intro">
+  <div class="container">
+    <div class="eyebrow">Una perspectiva integradora</div>
+
+    <h2>
+      La conducta tiene una historia.
+      Comprenderla abre nuevas posibilidades.
+    </h2>
+
+    <p>
+      La psicología permite explorar la relación entre pensamientos,
+      emociones, comportamiento y contexto. Este espacio reúne
+      conocimientos, herramientas y recursos orientados a promover
+      una comprensión más amplia de los procesos psicológicos.
+    </p>
+  </div>
+</section>
+
+<section class="content-section container" id="enfoque">
+
+  <div class="section-heading">
+    <div class="eyebrow">Áreas de interés</div>
+
+    <h2>Una mirada amplia sobre la experiencia humana.</h2>
+
+    <p>
+      Diferentes perspectivas para comprender los procesos
+      psicológicos y sus manifestaciones en la vida cotidiana.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-number">01 / CLÍNICA</div>
+      <h3>Psicología clínica</h3>
+      <p>
+        Comprensión de patrones emocionales, cognitivos y
+        conductuales, así como de los factores que influyen
+        en el bienestar psicológico.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-number">02 / COGNICIÓN</div>
+      <h3>Procesos cognitivos</h3>
+      <p>
+        Interés en memoria, atención, lenguaje, aprendizaje
+        y funciones ejecutivas, desde una perspectiva
+        de evaluación y estimulación cognitiva.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-number">03 / CONTEXTO</div>
+      <h3>Conducta y entorno</h3>
+      <p>
+        Análisis de la interacción entre la persona,
+        sus relaciones, su ambiente y los sistemas
+        en los que participa.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<section class="content-section approach">
+
+  <div class="container approach-grid">
+
+    <div>
+      <div class="eyebrow">Marco de referencia</div>
+      <h2>Herramientas para comprender y actuar.</h2>
+    </div>
+
+    <div class="approach-copy">
+
+      <p>
+        El trabajo psicológico puede integrar diferentes
+        modelos teóricos de acuerdo con las necesidades,
+        características y contexto de cada persona.
+      </p>
+
+      <ul class="approach-list">
+        <li>
+          <strong>Terapia cognitivo-conductual (TCC)</strong><br>
+          Relación entre pensamientos, emociones y conductas.
+        </li>
+
+        <li>
+          <strong>Terapia de aceptación y compromiso (ACT)</strong><br>
+          Flexibilidad psicológica y acciones orientadas por valores.
+        </li>
+
+        <li>
+          <strong>Perspectiva contextual</strong><br>
+          Comprensión de la conducta dentro de su entorno.
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-section container" id="perfil">
+
+  <div class="profile-grid">
+
+    <div class="profile-panel">
+      <span>H.M.</span>
+    </div>
+
+    <div class="profile-copy">
+
+      <div class="eyebrow">Perfil profesional</div>
+
+      <h2>Helena Mata</h2>
+
+      <p>
+        Egresada de Psicología, actualmente en proceso
+        de titulación.
+      </p>
+
+      <p>
+        Mi interés profesional se orienta hacia la psicología
+        clínica, los procesos cognitivos y el estudio de la
+        conducta humana desde perspectivas científicas
+        y contextualizadas.
+      </p>
+
+      <p>
+        Este espacio busca acercar el conocimiento psicológico
+        a la vida cotidiana mediante recursos, reflexión
+        y divulgación responsable.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-section resources" id="recursos">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Conocimiento aplicado</div>
+
+      <h2>Recursos para explorar la psicología.</h2>
+
+      <p>
+        Materiales de carácter educativo para acercarse
+        a diferentes procesos cognitivos y psicológicos.
+      </p>
+    </div>
+
+    <div class="resource-box">
+
+      <div>
+        <div class="eyebrow">Proyecto independiente</div>
+
+        <h3>NeuroCognitiva</h3>
+
+        <p>
+          Espacio de actividades y recursos de estimulación
+          cognitiva: memoria, atención, lenguaje, cálculo,
+          orientación y funciones ejecutivas.
+        </p>
+      </div>
+
+      <a
+        href="https://helenamata.github.io/neuropsicologia-clinica/"
+        class="button"
+        target="_blank"
+        rel="noopener noreferrer">
+        Explorar recursos
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="contact" id="contacto">
+
+  <div class="container">
+
+    <div class="eyebrow">Contacto profesional</div>
+
+    <h2>
+      La psicología comienza con la curiosidad por comprender.
+    </h2>
+
+    <p>
+      Para conocer más sobre mis proyectos, recursos
+      y publicaciones de divulgación psicológica,
+      puedes visitar mi espacio profesional.
+    </p>
+
+    <a
+      class="button"
+      href="https://www.instagram.com/psi.helenamata/"
+      target="_blank"
+      rel="noopener noreferrer">
+      Instagram profesional
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>© 2026 Helena Mata · Psicología</span>
+    <span>Divulgación y recursos psicoeducativos.</span>
+  </div>
+</footer>
+
+</body>
+</html>
