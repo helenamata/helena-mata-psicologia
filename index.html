@@ -4,2447 +4,2101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Helena Mata | Psicología. Psicología clínica, terapia cognitivo-conductual, terapia de esquemas, ACT y recursos psicoeducativos.">
-<meta name="theme-color" content="#f7f5ef">
-
 <title>Helena Mata | Psicología</title>
+
+<meta name="description" content="Espacio profesional de Helena Mata. Psicología clínica, terapia cognitivo-conductual, terapia de esquemas, ACT y recursos psicoeducativos.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --ink: #20221f;
-  --muted: #77786f;
-  --cream: #f7f5ef;
-  --paper: #fffefa;
-  --olive: #777b62;
-  --line: #e5e2d9;
-  --gold: #aa9366;
-  --soft: #e9e8df;
+    --cream: #f7f5ef;
+    --paper: #fffefa;
+    --olive: #77785c;
+    --olive-dark: #555640;
+    --gold: #b29b6a;
+    --ink: #302f29;
+    --muted: #777568;
+    --line: #e8e4d9;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.7;
-}
-
-body.modal-open {
-  overflow: hidden;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
+    color: inherit;
 }
 
 .container {
-  width: min(1120px, 88%);
-  margin: auto;
+    width: min(1120px, 88%);
+    margin: auto;
 }
 
 .eyebrow {
-  color: var(--olive);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 10px;
-  font-weight: 600;
+    color: var(--olive);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 400;
-  line-height: 1.2;
+.section {
+    padding: 95px 0;
 }
 
-.button {
-  display: inline-block;
-  background: var(--ink);
-  color: white;
-  padding: 14px 25px;
-  border: none;
-  cursor: pointer;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  transition: .3s;
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
 }
 
-.button:hover {
-  background: var(--olive);
-  transform: translateY(-2px);
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 15px 0;
 }
 
-.button-outline {
-  display: inline-block;
-  border: 1px solid var(--line);
-  padding: 12px 20px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  cursor: pointer;
-  background: transparent;
-  color: var(--ink);
-  transition: .3s;
-}
-
-.button-outline:hover {
-  border-color: var(--olive);
-  color: var(--olive);
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 /* NAVEGACIÓN */
 
 header {
-  background: rgba(247,245,239,.96);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,245,239,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
 }
 
-nav {
-  min-height: 78px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
+.navbar {
+    width: min(1180px, 90%);
+    margin: auto;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  letter-spacing: .5px;
-  white-space: nowrap;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    white-space: nowrap;
 }
 
 .logo span {
-  color: var(--olive);
+    color: var(--olive);
 }
 
 .nav-links {
-  display: flex;
-  gap: 23px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 11px;
+    color: var(--muted);
+    transition: color .2s;
 }
 
 .nav-links a:hover {
-  color: var(--olive);
+    color: var(--olive-dark);
 }
 
-/* PORTADA PRINCIPAL */
+.menu-button {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* PORTADA */
 
 .hero {
-  min-height: 680px;
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 60px;
-  padding: 95px 0;
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(247,245,239,.98), rgba(247,245,239,.75)),
+        radial-gradient(circle at 80% 40%, #d8d3bd, transparent 50%);
 }
 
-h1 {
-  font-size: clamp(48px, 7vw, 82px);
-  margin: 28px 0;
-  letter-spacing: -2px;
+.hero-content {
+    width: min(1120px, 88%);
+    margin: auto;
+    padding: 100px 0;
 }
 
-h1 em {
-  color: var(--olive);
-  font-weight: 400;
+.hero .eyebrow {
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 83px);
+    font-weight: 400;
+    line-height: 1.08;
+    max-width: 750px;
+}
+
+.hero h1 span {
+    color: var(--olive);
+    font-style: italic;
 }
 
 .hero-description {
-  max-width: 510px;
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 32px;
+    max-width: 530px;
+    margin-top: 27px;
+    color: var(--muted);
+    font-size: 15px;
 }
 
-.hero-art {
-  min-height: 450px;
-  background: linear-gradient(145deg, rgba(65,68,53,.12), rgba(65,68,53,.02)), #d9d8ca;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 35px;
 }
 
-.hero-art::before {
-  content: "";
-  width: 280px;
-  height: 380px;
-  border: 1px solid rgba(255,255,255,.8);
-  position: absolute;
-  transform: rotate(12deg);
+.button {
+    display: inline-block;
+    padding: 13px 23px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .2s;
 }
 
-.art-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  color: #555847;
-  text-align: center;
-  z-index: 1;
+.button-primary {
+    background: var(--olive);
+    color: white;
 }
 
-.art-text small {
-  display: block;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-top: 15px;
+.button-primary:hover {
+    background: var(--olive-dark);
+}
+
+.button-outline {
+    border: 1px solid var(--olive);
+    color: var(--olive-dark);
+}
+
+.button-outline:hover {
+    background: var(--olive);
+    color: white;
 }
 
 /* INTRODUCCIÓN */
 
 .intro {
-  background: var(--paper);
-  padding: 105px 0;
-  text-align: center;
+    background: var(--paper);
 }
 
-.intro h2 {
-  font-size: clamp(34px, 5vw, 52px);
-  max-width: 750px;
-  margin: 25px auto;
+.intro-content {
+    max-width: 790px;
+    margin: auto;
+    text-align: center;
 }
 
-.intro p {
-  max-width: 660px;
-  margin: auto;
-  color: var(--muted);
-  font-size: 14px;
+.intro-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 400;
+    margin: 18px 0;
 }
 
-/* SECCIONES */
-
-section.content-section {
-  padding: 100px 0;
-}
-
-.section-heading {
-  max-width: 690px;
-  margin-bottom: 48px;
-}
-
-.section-heading h2 {
-  font-size: clamp(37px, 5vw, 55px);
-  margin-top: 18px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  margin-top: 18px;
-  font-size: 14px;
+.intro-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
 }
 
 /* ÁREAS */
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-.card {
-  background: var(--paper);
-  padding: 35px 28px;
-  border: 1px solid var(--line);
-  min-height: 250px;
-  transition: .3s;
+.area-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 32px 27px;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
+.area-number {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
 }
 
-.card-number {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
+.area-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 22px;
+    margin: 13px 0;
 }
 
-.card h3 {
-  font-size: 25px;
-  margin: 25px 0 14px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 13px;
+.area-card p {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 /* ENFOQUE */
 
 .approach {
-  background: var(--soft);
+    background: #eeece3;
 }
 
-.approach-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 80px;
-  align-items: center;
+.approach-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
 }
 
-.approach h2 {
-  font-size: clamp(40px, 5vw, 58px);
-  margin-top: 20px;
+.approach-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+    margin: 18px 0;
 }
 
-.approach-copy p {
-  color: #64665d;
-  font-size: 14px;
-  margin-bottom: 20px;
+.approach-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
-.approach-list {
-  list-style: none;
-  margin-top: 25px;
-}
-
-.approach-list li {
-  border-bottom: 1px solid rgba(50,50,40,.16);
-  padding: 15px 0;
-  font-size: 13px;
+.approach-quote {
+    border-left: 2px solid var(--gold);
+    padding: 25px 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.5;
+    color: var(--olive-dark);
 }
 
 /* MODELOS */
 
-.therapy-section {
-  background: var(--paper);
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-.therapy-block {
-  display: grid;
-  grid-template-columns: .65fr 1.35fr;
-  gap: 60px;
-  padding: 55px 0;
-  border-top: 1px solid var(--line);
+.model-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    background: var(--paper);
 }
 
-.therapy-label {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.model-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 15px 0;
 }
 
-.therapy-block h3 {
-  font-size: 34px;
-  margin-top: 12px;
-}
-
-.therapy-content p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 18px;
-}
-
-.topic-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  list-style: none;
-}
-
-.topic-list li {
-  background: var(--cream);
-  padding: 13px 16px;
-  font-size: 12px;
+.model-card p {
+    font-size: 13px;
+    color: var(--muted);
 }
 
 /* PERFIL */
 
-.profile-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+.profile {
+    background: var(--paper);
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 65px;
+    align-items: center;
 }
 
 .profile-panel {
-  background: #d9d8ca;
-  min-height: 390px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+    min-height: 390px;
+    background: #e6e3d7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
 }
 
-.profile-panel span {
-  font-family: 'Playfair Display', serif;
-  font-size: 45px;
-  color: #555847;
+.profile-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    color: var(--olive);
 }
 
-.profile-copy h2 {
-  font-size: 48px;
-  margin: 20px 0;
+.profile-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin: 15px 0;
 }
 
-.profile-copy p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 18px;
+.profile-text p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 17px;
 }
 
-/* BIBLIOTECA */
+.profile-detail {
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--olive-dark);
+}
+
+/* FICHAS PSICOEDUCATIVAS */
 
 .resources {
-  background: var(--paper);
+    background: #eeece3;
 }
 
-.library-intro {
-  max-width: 700px;
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 18px;
-}
-
-/* PORTADAS DE RECURSOS */
-
-.library-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 22px;
-  margin-top: 45px;
-  align-items: stretch;
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 .resource-card {
-  background: var(--cream);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  transition: .3s;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
-
-.resource-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-/* TODAS LAS PORTADAS TIENEN EL MISMO TAMAÑO */
 
 .resource-cover {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  min-height: 0;
-  flex: 0 0 auto;
-  padding: clamp(17px, 2.2vw, 25px);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+    aspect-ratio: 1 / 1;
+    padding: 27px;
+    background: #77785c;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.cover-01 {
-  background: #deded1;
-  color: #33372c;
+.resource-card:nth-child(2) .resource-cover {
+    background: #59665c;
 }
 
-.cover-02 {
-  background: #e8e1d7;
-  color: #443b32;
+.resource-card:nth-child(3) .resource-cover {
+    background: #8c806b;
 }
 
-.cover-03 {
-  background: #dce1d9;
-  color: #354238;
+.resource-card:nth-child(4) .resource-cover {
+    background: #5d6470;
 }
 
-.cover-04 {
-  background: #e9e4d9;
-  color: #494437;
+.resource-card:nth-child(5) .resource-cover {
+    background: #746c5b;
 }
 
-.cover-05 {
-  background: #dedbd0;
-  color: #454537;
+.resource-card:nth-child(6) .resource-cover {
+    background: #69745f;
 }
 
-.cover-06 {
-  background: #e3e3dc;
-  color: #3d423b;
+.resource-brand {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-.cover-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  position: relative;
-  z-index: 2;
+.resource-cover h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.2;
 }
 
-.cover-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 17px;
-  flex-shrink: 0;
-}
-
-.cover-main {
-  position: relative;
-  z-index: 2;
-  margin: auto 0;
-  padding: 15px 0;
-}
-
-.cover-main h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(22px, 2.3vw, 32px);
-  line-height: 1.12;
-  max-width: 100%;
-  overflow-wrap: break-word;
-}
-
-.cover-main p {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-top: 15px;
-  line-height: 1.5;
-}
-
-.cover-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 2;
-  border-top: 1px solid currentColor;
-  padding-top: 12px;
-  font-size: 8px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.cover-symbol {
-  position: absolute;
-  right: 16px;
-  top: 58px;
-  font-family: 'Playfair Display', serif;
-  font-size: 115px;
-  line-height: 1;
-  opacity: .12;
-  transform: rotate(-8deg);
-  pointer-events: none;
+.resource-cover small {
+    font-size: 10px;
+    letter-spacing: 1px;
 }
 
 .resource-info {
-  padding: 22px 25px 25px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.resource-category {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .resource-info p {
-  font-size: 13px;
-  color: var(--muted);
-  flex: 1;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    flex: 1;
 }
 
-.resource-info button {
-  margin-top: 18px;
-  align-self: flex-start;
+.resource-button {
+    border: none;
+    cursor: pointer;
+    background: var(--olive);
+    color: white;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-.resource-note {
-  margin-top: 35px;
-  border-left: 2px solid var(--gold);
-  padding: 15px 20px;
-  color: var(--muted);
-  font-size: 12px;
-  background: var(--cream);
+.resource-button:hover {
+    background: var(--olive-dark);
 }
 
 /* BIBLIOTECA DE LIBROS */
 
 .book-library {
-  margin-top: 95px;
-  padding-top: 70px;
-  border-top: 1px solid var(--line);
+    background: var(--cream);
 }
 
 .book-heading {
-  max-width: 700px;
-  margin-bottom: 38px;
+    max-width: 720px;
+    margin: 0 auto 45px;
+    text-align: center;
 }
 
-.book-heading h3 {
-  font-size: clamp(32px, 4vw, 43px);
-  margin-top: 15px;
+.book-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 400;
+    margin: 15px 0;
 }
 
 .book-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 15px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .books-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
 }
 
 .book-card {
-  background: var(--cream);
-  border: 1px solid var(--line);
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  transition: .3s;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s, box-shadow .25s;
 }
 
 .book-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(45,43,30,.08);
 }
 
 .book-cover {
-  min-height: 220px;
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 23px;
+    min-height: 235px;
+    padding: 23px;
+    background: #77785c;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.book-cover::after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(255,255,255,.45);
-  pointer-events: none;
+.book-card:nth-child(2) .book-cover {
+    background: #424d48;
 }
 
-.book-cover span,
-.book-cover h4 {
-  position: relative;
-  z-index: 1;
+.book-card:nth-child(3) .book-cover {
+    background: #8b8068;
 }
 
-.book-cover span {
-  font-size: 8px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.book-card:nth-child(4) .book-cover {
+    background: #555d68;
 }
 
-.book-cover h4 {
-  font-size: 25px;
-  line-height: 1.15;
-  max-width: 220px;
+.book-card:nth-child(5) .book-cover {
+    background: #746b5a;
 }
 
-.book-cover small {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.book-card:nth-child(6) .book-cover {
+    background: #666f5b;
 }
 
-.book-01 {
-  background: #d8d9cd;
-  color: #33372c;
+.book-cover-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-.book-02 {
-  background: #e6ddd2;
-  color: #493e34;
+.book-cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
 }
 
-.book-03 {
-  background: #dce2d9;
-  color: #354238;
+.book-cover-author {
+    font-size: 10px;
+    letter-spacing: 1px;
 }
 
-.book-04 {
-  background: #e7e1d2;
-  color: #494437;
-}
-
-.book-05 {
-  background: #dedbd0;
-  color: #454537;
-}
-
-.book-06 {
-  background: #d9dfdf;
-  color: #354448;
+.book-info {
+    padding: 20px 3px 3px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .book-category {
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  margin-bottom: 9px;
+    color: var(--olive);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
 }
 
-.book-card h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  line-height: 1.25;
-  margin-bottom: 9px;
+.book-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 8px;
 }
 
 .book-author {
-  font-size: 11px;
-  color: var(--olive);
-  margin-bottom: 13px;
-  font-weight: 600;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 13px;
 }
 
-.book-card p {
-  font-size: 12px;
-  color: var(--muted);
-  flex: 1;
+.book-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
 }
 
 .book-note {
-  margin-top: 30px;
-  padding: 18px 20px;
-  background: var(--cream);
-  color: var(--muted);
-  font-size: 11px;
-  border-left: 2px solid var(--gold);
+    color: #888574;
+    font-size: 10px;
+    margin-top: auto;
+    padding-bottom: 13px;
+}
+
+.book-button {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: var(--olive);
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.book-button:hover {
+    background: var(--olive-dark);
 }
 
 /* NEUROCOGNITIVA */
 
-.neuro-box {
-  background: #e9e8df;
-  padding: 48px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  margin-top: 65px;
+.neuro-section {
+    background: #e9e7dc;
 }
 
-.neuro-box h3 {
-  font-size: 32px;
-  margin: 12px 0;
+.neuro-box {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 55px 35px;
+    border: 1px solid #d7d3c4;
+}
+
+.neuro-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    margin: 15px 0;
 }
 
 .neuro-box p {
-  font-size: 13px;
-  color: #64665d;
-  max-width: 590px;
-}
-
-/* MODAL */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-  background: rgba(25,27,23,.72);
-  padding: 25px;
-  overflow-y: auto;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.modal.active {
-  display: flex;
-}
-
-.modal-content {
-  background: var(--paper);
-  width: min(760px, 100%);
-  margin: auto;
-  padding: 45px;
-  position: relative;
-  animation: appear .25s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.modal-close {
-  position: absolute;
-  right: 22px;
-  top: 18px;
-  border: none;
-  background: none;
-  font-size: 27px;
-  cursor: pointer;
-  color: var(--muted);
-}
-
-.modal-content h2 {
-  font-size: 37px;
-  margin: 15px 0;
-  padding-right: 25px;
-}
-
-.modal-description {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 28px;
-}
-
-.worksheet {
-  border-top: 1px solid var(--line);
-  padding-top: 25px;
-}
-
-.worksheet h3 {
-  font-size: 21px;
-  margin: 25px 0 12px;
-}
-
-.worksheet p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.worksheet ul {
-  margin: 12px 0 20px 20px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.worksheet label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  margin: 18px 0 7px;
-}
-
-.worksheet textarea,
-.worksheet input[type="text"] {
-  width: 100%;
-  border: 1px solid var(--line);
-  background: #fff;
-  padding: 12px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  color: var(--ink);
-  resize: vertical;
-  min-height: 75px;
-}
-
-.worksheet textarea:focus,
-.worksheet input:focus {
-  outline: 1px solid var(--olive);
-}
-
-.worksheet .short-answer {
-  min-height: 48px;
-}
-
-.modal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-
-.worksheet-reminder {
-  background: var(--cream);
-  padding: 17px;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 600px;
+    margin: 0 auto 25px;
 }
 
 /* CONTACTO */
 
 .contact {
-  background: var(--ink);
-  color: var(--paper);
-  text-align: center;
-  padding: 105px 0;
-}
-
-.contact .eyebrow {
-  color: #c4b18c;
+    background: var(--paper);
+    text-align: center;
 }
 
 .contact h2 {
-  font-size: clamp(40px, 6vw, 65px);
-  margin: 25px auto;
-  max-width: 750px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(35px, 5vw, 48px);
+    margin: 15px 0;
 }
 
 .contact p {
-  color: #c5c4bc;
-  font-size: 14px;
-  max-width: 550px;
-  margin: 0 auto 30px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
 }
 
-.contact .button {
-  background: var(--paper);
-  color: var(--ink);
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.contact .button:hover {
-  background: #d9d8ca;
-}
-
-/* PIE DE PÁGINA */
+/* FOOTER */
 
 footer {
-  background: var(--ink);
-  color: #aaa99f;
-  border-top: 1px solid #44453f;
-  padding: 30px 0;
-  font-size: 10px;
-  letter-spacing: .5px;
+    padding: 30px 0;
+    background: #302f29;
+    color: #e9e6dc;
+    text-align: center;
 }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
+footer p {
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+footer span {
+    color: #c3b58e;
+}
+
+/* MODAL DE RECURSOS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(30,29,25,.65);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--paper);
+    width: min(650px, 100%);
+    margin: 40px auto;
+    padding: 35px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 30px;
+    margin: 10px 0 20px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.modal-content label {
+    display: block;
+    font-size: 12px;
+    margin: 17px 0 7px;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+.modal-content textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.modal-actions button {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.save-button {
+    background: var(--olive);
+    color: white;
+}
+
+.close-button {
+    background: #e9e6dc;
+    color: var(--ink);
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
+@media (max-width: 850px) {
+    .nav-links {
+        gap: 13px;
+    }
 
-  nav {
-    flex-direction: column;
-    justify-content: center;
-    padding: 13px 0;
-    gap: 10px;
-  }
+    .nav-links a {
+        font-size: 10px;
+    }
 
-  .nav-links {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 13px;
-    font-size: 9px;
-  }
+    .areas-grid,
+    .models-grid,
+    .resources-grid,
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-  .hero,
-  .approach-grid,
-  .profile-grid,
-  .therapy-block {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .hero {
-    padding: 70px 0;
-  }
-
-  .hero-art {
-    min-height: 300px;
-  }
-
-  .cards,
-  .library-grid,
-  .books-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .topic-list {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .neuro-box {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  section.content-section {
-    padding: 75px 0;
-  }
+    .approach-content,
+    .profile-content {
+        gap: 35px;
+    }
 }
 
-@media(max-width: 540px) {
+@media (max-width: 600px) {
+    .navbar {
+        min-height: 65px;
+    }
 
-  .container {
-    width: 90%;
-  }
+    .menu-button {
+        display: block;
+    }
 
-  .logo {
-    font-size: 20px;
-  }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        padding: 20px 7%;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-  .nav-links {
-    gap: 10px;
-    font-size: 8px;
-    letter-spacing: .6px;
-  }
+    .nav-links.open {
+        display: flex;
+    }
 
-  .cards,
-  .library-grid,
-  .books-grid,
-  .topic-list {
-    grid-template-columns: 1fr;
-  }
+    .nav-links a {
+        font-size: 13px;
+        padding: 5px 0;
+    }
 
-  .resource-cover {
-    aspect-ratio: 1 / 1;
-    height: auto;
-    min-height: 0;
-    padding: 25px;
-  }
+    .hero {
+        min-height: 530px;
+    }
 
-  .cover-main h3 {
-    font-size: clamp(27px, 8vw, 34px);
-  }
+    .section {
+        padding: 70px 0;
+    }
 
-  .resource-info p {
-    min-height: unset;
-  }
+    .areas-grid,
+    .models-grid,
+    .resources-grid,
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 
-  .book-cover {
-    min-height: 230px;
-  }
+    .area-card {
+        padding: 20px 15px;
+    }
 
-  .modal {
-    padding: 10px;
-  }
+    .area-card h3 {
+        font-size: 18px;
+    }
 
-  .modal-content {
-    padding: 30px 22px;
-  }
+    .resource-cover {
+        padding: 17px;
+    }
 
-  .modal-content h2 {
-    font-size: 29px;
-  }
+    .resource-cover h3 {
+        font-size: 22px;
+    }
 
-  .neuro-box {
-    padding: 30px;
-  }
+    .resource-info {
+        padding: 14px;
+    }
 
-  .footer-content {
-    flex-direction: column;
-  }
+    .book-card {
+        padding: 10px;
+    }
+
+    .book-cover {
+        min-height: 185px;
+        padding: 15px;
+    }
+
+    .book-cover-title {
+        font-size: 20px;
+    }
+
+    .book-info {
+        padding: 14px 2px 2px;
+    }
+
+    .book-info h3 {
+        font-size: 16px;
+    }
+
+    .approach-content,
+    .profile-content {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-panel {
+        min-height: 250px;
+    }
+
+    .profile-initials {
+        font-size: 75px;
+    }
+
+    .neuro-box {
+        padding: 35px 20px;
+    }
+
+    .neuro-box h2 {
+        font-size: 32px;
+    }
+
+    .modal-content {
+        padding: 28px 20px;
+    }
 }
 
-/* IMPRESIÓN */
-
-@media print {
-
-  body * {
-    visibility: hidden !important;
-  }
-
-  #worksheetModal,
-  #worksheetModal * {
-    visibility: visible !important;
-  }
-
-  #worksheetModal {
-    display: block !important;
-    position: absolute;
-    inset: 0;
-    background: white;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .modal-content {
-    width: 100%;
-    max-width: 100%;
-    padding: 20px;
-    margin: 0;
-    box-shadow: none;
-    animation: none;
-  }
-
-  .modal-close,
-  .modal-actions,
-  .no-print {
-    display: none !important;
-  }
-
-  .worksheet textarea,
-  .worksheet input {
-    border: 1px solid #999;
-    min-height: 65px;
-  }
-
-  .worksheet-reminder {
-    border: 1px solid #ddd;
-  }
-
-  @page {
-    margin: 1.5cm;
-  }
+@media (max-width: 360px) {
+    .books-grid,
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
 
+
 <body>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#inicio">Helena <span>Mata.</span></a>
+<!-- NAVEGACIÓN -->
 
-      <div class="nav-links">
-        <a href="#enfoque">Enfoque</a>
-        <a href="#terapias">Modelos</a>
-        <a href="#perfil">Perfil</a>
-        <a href="#recursos">Biblioteca</a>
-        <a href="#contacto">Contacto</a>
-      </div>
+<header>
+    <nav class="navbar">
+
+        <a href="#inicio" class="logo">
+            Helena Mata <span>| Psicología</span>
+        </a>
+
+        <button class="menu-button" id="menuButton" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#enfoque">Enfoque</a>
+            <a href="#modelos">Modelos</a>
+            <a href="#perfil">Perfil</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#biblioteca">Biblioteca</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
     </nav>
-  </div>
 </header>
 
-<main>
 
-<!-- HERO -->
+<!-- PORTADA -->
 
-<section class="container hero" id="inicio">
+<section class="hero" id="inicio">
 
-  <div>
-    <div class="eyebrow">Psicología · Ciencia · Bienestar</div>
+    <div class="hero-content">
 
-    <h1>
-      Comprender<br>
-      para <em>transformar.</em>
-    </h1>
+        <span class="eyebrow">Psicología · Comprensión · Transformación</span>
 
-    <p class="hero-description">
-      Un espacio dedicado a la comprensión del comportamiento,
-      los procesos cognitivos y el bienestar psicológico desde
-      una perspectiva científica, contextual y humana.
-    </p>
+        <h1>
+            Comprender<br>
+            para <span>transformar.</span>
+        </h1>
 
-    <a href="#enfoque" class="button">Explorar el enfoque</a>
-  </div>
+        <p class="hero-description">
+            Un espacio dedicado a la comprensión del comportamiento,
+            los procesos cognitivos y el bienestar psicológico,
+            desde una perspectiva científica, contextual y humana.
+        </p>
 
-  <div class="hero-art">
-    <div class="art-text">
-      HELENA MATA
-      <small>Psicología</small>
+        <div class="hero-actions">
+
+            <a href="#enfoque" class="button button-primary">
+                Conocer el enfoque
+            </a>
+
+            <a href="#recursos" class="button button-outline">
+                Explorar recursos
+            </a>
+
+        </div>
+
     </div>
-  </div>
 
 </section>
+
 
 <!-- INTRODUCCIÓN -->
 
-<section class="intro">
-  <div class="container">
+<section class="section intro">
 
-    <div class="eyebrow">Una perspectiva integradora</div>
+    <div class="container intro-content">
 
-    <h2>
-      La conducta tiene una historia.
-      Comprenderla abre nuevas posibilidades.
-    </h2>
+        <span class="eyebrow">Una mirada psicológica</span>
 
-    <p>
-      La psicología permite explorar la relación entre pensamientos,
-      emociones, comportamiento y contexto. Este espacio reúne
-      conocimientos, herramientas y recursos orientados a promover
-      una comprensión más amplia de los procesos psicológicos.
-    </p>
+        <h2>La comprensión como punto de partida.</h2>
 
-  </div>
+        <p>
+            La experiencia humana está atravesada por pensamientos,
+            emociones, aprendizajes, relaciones y contextos.
+            Comprender cómo interactúan estos procesos permite
+            desarrollar intervenciones orientadas al cambio,
+            la autonomía y el bienestar.
+        </p>
+
+    </div>
+
 </section>
+
 
 <!-- ÁREAS -->
 
-<section class="content-section container" id="enfoque">
+<section class="section" id="enfoque">
 
-  <div class="section-heading">
+    <div class="container">
 
-    <div class="eyebrow">Áreas de interés</div>
+        <div class="section-heading">
 
-    <h2>Una mirada amplia sobre la experiencia humana.</h2>
+            <span class="eyebrow">Áreas de interés</span>
 
-    <p>
-      Diferentes perspectivas para comprender los procesos
-      psicológicos y sus manifestaciones en la vida cotidiana.
-    </p>
+            <h2>Una perspectiva integral del comportamiento.</h2>
 
-  </div>
+            <p>
+                El trabajo psicológico considera los procesos individuales
+                y los factores que intervienen en la experiencia cotidiana.
+            </p>
 
-  <div class="cards">
+        </div>
 
-    <article class="card">
-      <div class="card-number">01 / CLÍNICA</div>
-      <h3>Psicología clínica</h3>
-      <p>
-        Comprensión de patrones emocionales, cognitivos y
-        conductuales, así como de los factores que influyen
-        en el bienestar psicológico.
-      </p>
-    </article>
 
-    <article class="card">
-      <div class="card-number">02 / COGNICIÓN</div>
-      <h3>Procesos cognitivos</h3>
-      <p>
-        Memoria, atención, lenguaje, aprendizaje y funciones
-        ejecutivas desde una perspectiva de evaluación
-        y estimulación cognitiva.
-      </p>
-    </article>
+        <div class="areas-grid">
 
-    <article class="card">
-      <div class="card-number">03 / CONTEXTO</div>
-      <h3>Conducta y entorno</h3>
-      <p>
-        Análisis de la interacción entre la persona,
-        sus relaciones, su ambiente y los sistemas
-        en los que participa.
-      </p>
-    </article>
+            <article class="area-card">
+                <span class="area-number">01</span>
+                <h3>Procesos cognitivos</h3>
+                <p>
+                    Atención, memoria, percepción, pensamiento,
+                    aprendizaje y funciones ejecutivas.
+                </p>
+            </article>
 
-  </div>
+            <article class="area-card">
+                <span class="area-number">02</span>
+                <h3>Bienestar emocional</h3>
+                <p>
+                    Comprensión emocional, regulación,
+                    patrones de respuesta y adaptación.
+                </p>
+            </article>
+
+            <article class="area-card">
+                <span class="area-number">03</span>
+                <h3>Comportamiento</h3>
+                <p>
+                    Análisis funcional de la conducta,
+                    aprendizaje y patrones de interacción.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
 
 </section>
+
 
 <!-- ENFOQUE -->
 
-<section class="content-section approach">
+<section class="section approach">
 
-  <div class="container approach-grid">
+    <div class="container approach-content">
 
-    <div>
-      <div class="eyebrow">Marco de referencia</div>
-      <h2>Herramientas para comprender y actuar.</h2>
-    </div>
+        <div>
 
-    <div class="approach-copy">
+            <span class="eyebrow">Enfoque profesional</span>
 
-      <p>
-        La intervención psicológica puede integrar diferentes
-        modelos y herramientas de acuerdo con las necesidades,
-        características y contexto de cada persona.
-      </p>
+            <h2>La conducta tiene una historia y un contexto.</h2>
 
-      <ul class="approach-list">
+            <p>
+                La intervención psicológica parte de una comprensión
+                contextualizada de las dificultades, los recursos
+                personales y los patrones que mantienen determinadas
+                experiencias.
+            </p>
 
-        <li>
-          <strong>Terapia cognitivo-conductual (TCC)</strong><br>
-          Pensamientos, emociones, conductas y patrones de aprendizaje.
-        </li>
+            <p>
+                El objetivo es favorecer procesos de cambio que puedan
+                trasladarse a la vida cotidiana, respetando la individualidad
+                y las necesidades de cada persona.
+            </p>
 
-        <li>
-          <strong>Terapia de esquemas</strong><br>
-          Necesidades emocionales, esquemas tempranos y modos.
-        </li>
+        </div>
 
-        <li>
-          <strong>Terapia de aceptación y compromiso (ACT)</strong><br>
-          Flexibilidad psicológica y acciones orientadas por valores.
-        </li>
-
-        <li>
-          <strong>Perspectiva contextual</strong><br>
-          Comprensión de la conducta en relación con su entorno.
-        </li>
-
-      </ul>
+        <div class="approach-quote">
+            "Comprender un patrón permite abrir posibilidades
+            distintas de respuesta."
+        </div>
 
     </div>
-
-  </div>
 
 </section>
 
-<!-- MODELOS DE INTERVENCIÓN -->
 
-<section class="content-section therapy-section" id="terapias">
+<!-- MODELOS -->
 
-  <div class="container">
+<section class="section" id="modelos">
 
-    <div class="section-heading">
+    <div class="container">
 
-      <div class="eyebrow">Modelos de intervención</div>
+        <div class="section-heading">
 
-      <h2>Perspectivas para comprender los procesos psicológicos.</h2>
+            <span class="eyebrow">Modelos de intervención</span>
 
-      <p>
-        Una aproximación a los fundamentos y herramientas
-        de los modelos cognitivo-conductuales y contextuales.
-      </p>
+            <h2>Herramientas para comprender y trabajar el cambio.</h2>
+
+        </div>
+
+
+        <div class="models-grid">
+
+            <article class="model-card">
+
+                <span class="eyebrow">01 · Modelo cognitivo-conductual</span>
+
+                <h3>Terapia cognitivo-conductual</h3>
+
+                <p>
+                    Aborda la relación entre pensamientos, emociones
+                    y comportamientos, identificando patrones y
+                    desarrollando respuestas más funcionales.
+                </p>
+
+            </article>
+
+
+            <article class="model-card">
+
+                <span class="eyebrow">02 · Enfoque integrativo</span>
+
+                <h3>Terapia de esquemas</h3>
+
+                <p>
+                    Explora patrones emocionales y cognitivos persistentes,
+                    necesidades emocionales y experiencias que influyen
+                    en la forma de relacionarse consigo mismo y con los demás.
+                </p>
+
+            </article>
+
+
+            <article class="model-card">
+
+                <span class="eyebrow">03 · Terapias contextuales</span>
+
+                <h3>ACT</h3>
+
+                <p>
+                    Trabaja la flexibilidad psicológica, la aceptación,
+                    la defusión cognitiva y las acciones orientadas
+                    por valores personales.
+                </p>
+
+            </article>
+
+        </div>
 
     </div>
 
-    <article class="therapy-block">
-
-      <div>
-        <div class="therapy-label">01 / Modelo cognitivo-conductual</div>
-        <h3>Terapia cognitivo-conductual</h3>
-      </div>
-
-      <div class="therapy-content">
-
-        <p>
-          La terapia cognitivo-conductual explora la relación
-          entre situaciones, interpretaciones, emociones y
-          comportamientos. Permite identificar patrones de
-          pensamiento y aprendizaje que pueden influir en
-          el malestar psicológico.
-        </p>
-
-        <ul class="topic-list">
-          <li>Pensamientos automáticos</li>
-          <li>Reestructuración cognitiva</li>
-          <li>Creencias nucleares</li>
-          <li>Distorsiones cognitivas</li>
-          <li>Patrones conductuales</li>
-          <li>Estrategias de afrontamiento</li>
-        </ul>
-
-      </div>
-
-    </article>
-
-    <article class="therapy-block">
-
-      <div>
-        <div class="therapy-label">02 / Modelo de esquemas</div>
-        <h3>Terapia de esquemas</h3>
-      </div>
-
-      <div class="therapy-content">
-
-        <p>
-          La terapia de esquemas profundiza en patrones
-          emocionales y cognitivos que pueden desarrollarse
-          a partir de experiencias tempranas y mantenerse
-          a lo largo del tiempo.
-        </p>
-
-        <p>
-          Su perspectiva permite explorar necesidades
-          emocionales, esquemas tempranos desadaptativos
-          y modos de afrontamiento.
-        </p>
-
-        <ul class="topic-list">
-          <li>Esquemas tempranos</li>
-          <li>Necesidades emocionales</li>
-          <li>Modos de esquemas</li>
-          <li>Patrones de afrontamiento</li>
-          <li>Relaciones interpersonales</li>
-          <li>Patrones recurrentes</li>
-        </ul>
-
-      </div>
-
-    </article>
-
-    <article class="therapy-block">
-
-      <div>
-        <div class="therapy-label">03 / Terapia contextual</div>
-        <h3>ACT</h3>
-      </div>
-
-      <div class="therapy-content">
-
-        <p>
-          La terapia de aceptación y compromiso busca
-          desarrollar flexibilidad psicológica: la capacidad
-          de permanecer en contacto con la experiencia
-          presente y actuar de acuerdo con los valores
-          personales, incluso ante pensamientos o emociones
-          difíciles.
-        </p>
-
-        <ul class="topic-list">
-          <li>Aceptación</li>
-          <li>Defusión cognitiva</li>
-          <li>Atención al presente</li>
-          <li>Yo como contexto</li>
-          <li>Clarificación de valores</li>
-          <li>Acción comprometida</li>
-        </ul>
-
-      </div>
-
-    </article>
-
-  </div>
-
 </section>
+
 
 <!-- PERFIL -->
 
-<section class="content-section container" id="perfil">
+<section class="section profile" id="perfil">
 
-  <div class="profile-grid">
+    <div class="container profile-content">
 
-    <div class="profile-panel">
-      <span>H.M.</span>
-    </div>
+        <div class="profile-panel">
+            <div class="profile-initials">HM</div>
+        </div>
 
-    <div class="profile-copy">
 
-      <div class="eyebrow">Perfil profesional</div>
+        <div class="profile-text">
 
-      <h2>Helena Mata</h2>
+            <span class="eyebrow">Perfil profesional</span>
 
-      <p>
-        Egresada de Psicología, actualmente en proceso
-        de titulación.
-      </p>
+            <h2>Helena Mata</h2>
 
-      <p>
-        Mi interés profesional se orienta hacia la psicología
-        clínica, los procesos cognitivos y el estudio de la
-        conducta humana desde perspectivas científicas
-        y contextualizadas.
-      </p>
+            <p>
+                Profesional egresada de Psicología, con interés en
+                la psicología clínica, los procesos cognitivos
+                y la intervención basada en evidencia.
+            </p>
 
-      <p>
-        Mi trabajo integra herramientas de los modelos
-        cognitivo-conductuales y contextuales, incluyendo
-        TCC, terapia de esquemas y ACT.
-      </p>
+            <p>
+                Su trabajo integra herramientas de terapia
+                cognitivo-conductual, terapia de esquemas y
+                terapia de aceptación y compromiso.
+            </p>
 
-      <p>
-        Este espacio busca acercar el conocimiento psicológico
-        a la vida cotidiana mediante recursos, reflexión
-        y divulgación responsable.
-      </p>
+            <div class="profile-detail">
+                Egresada de Psicología · Actualmente en proceso de titulación.
+            </div>
+
+        </div>
 
     </div>
-
-  </div>
 
 </section>
 
-<!-- BIBLIOTECA -->
 
-<section class="content-section resources" id="recursos">
+<!-- RECURSOS PSICOEDUCATIVOS -->
 
-  <div class="container">
+<section class="section resources" id="recursos">
 
-    <div class="section-heading">
+    <div class="container">
 
-      <div class="eyebrow">Biblioteca psicoeducativa</div>
+        <div class="section-heading">
 
-      <h2>Conocimiento para explorar y reflexionar.</h2>
+            <span class="eyebrow">Material psicoeducativo</span>
 
-      <p class="library-intro">
-        Materiales educativos y ejercicios de reflexión
-        basados en perspectivas cognitivo-conductuales
-        y contextuales. Cada recurso busca facilitar
-        el acercamiento a conceptos psicológicos.
-      </p>
+            <h2>Herramientas para la reflexión.</h2>
 
-    </div>
-
-    <div class="library-grid">
-
-      <!-- RECURSO 1 -->
-
-      <article class="resource-card">
-
-        <div class="resource-cover cover-01">
-
-          <div class="cover-top">
-            <span>Helena Mata</span>
-            <span class="cover-number">01</span>
-          </div>
-
-          <div class="cover-symbol">Ψ</div>
-
-          <div class="cover-main">
-            <h3>Distorsiones cognitivas</h3>
-            <p>Comprender los patrones del pensamiento</p>
-          </div>
-
-          <div class="cover-bottom">
-            <span>Psicología · TCC</span>
-            <span>Material educativo</span>
-          </div>
+            <p>
+                Fichas de trabajo diseñadas para explorar pensamientos,
+                emociones, valores y patrones de comportamiento.
+            </p>
 
         </div>
 
-        <div class="resource-info">
-          <div class="resource-category">TCC · 01</div>
 
-          <p>
-            Explora algunos patrones de pensamiento frecuentes
-            y aprende a identificar interpretaciones automáticas.
-          </p>
+        <div class="resources-grid">
 
-          <button class="button-outline"
-            onclick="abrirRecurso('distorsiones')">
-            Explorar material
-          </button>
-        </div>
 
-      </article>
+            <article class="resource-card">
 
-      <!-- RECURSO 2 -->
+                <div class="resource-cover">
+                    <span class="resource-brand">Helena Mata | Psicología</span>
+                    <h3>Distorsiones cognitivas</h3>
+                    <small>Identificación de patrones de pensamiento</small>
+                </div>
 
-      <article class="resource-card">
+                <div class="resource-info">
+                    <p>
+                        Identifica patrones de interpretación y reconoce
+                        alternativas para evaluar tus pensamientos.
+                    </p>
 
-        <div class="resource-cover cover-02">
+                    <button class="resource-button"
+                        onclick="abrirRecurso('distorsiones')">
+                        Abrir ficha
+                    </button>
+                </div>
 
-          <div class="cover-top">
-            <span>Helena Mata</span>
-            <span class="cover-number">02</span>
-          </div>
+            </article>
 
-          <div class="cover-symbol">◌</div>
 
-          <div class="cover-main">
-            <h3>Registro de pensamientos</h3>
-            <p>Observar · Identificar · Reconsiderar</p>
-          </div>
+            <article               <span class="resource-brand">Helena Mata | Psicología</span>
+                    <h3>Defusión cognitiva</h3>
+                    <small>Relacionarse de otra manera con los pensamientos</small>
+                </div>
 
-          <div class="cover-bottom">
-            <span>Psicología · TCC</span>
-            <span>Material educativo</span>
-          </div>
+                <div class="resource-info">
+                    <p>
+                        Ejercicios para observar los pensamientos
+                        sin asumir automáticamente que son hechos.
+                    </p>
 
-        </div>
+                    <button class="resource-button"
+                        onclick="abrirRecurso('defusion')">
+                        Abrir ficha
+                    </button>
+                </div>
 
-        <div class="resource-info">
-          <div class="resource-category">TCC · 02</div>
+            </article>
 
-          <p>
-            Una ficha para explorar la relación entre situaciones,
-            pensamientos, emociones y respuestas conductuales.
-          </p>
 
-          <button class="button-outline"
-            onclick="abrirRecurso('registro')">
-            Explorar material
-          </button>
-        </div>
+            <article class="resource-card">
 
-      </article>
+                <div class="resource-cover">
+                    <span class="resource-brand">Helena Mata | Psicología</span>
+                    <h3>Clarificación de valores</h3>
+                    <small>Dirección y acción comprometida</small>
+                </div>
 
-      <!-- RECURSO 3 -->
+                <div class="resource-info">
+                    <p>
+                        Explora valores personales y su relación
+                        con las decisiones y acciones cotidianas.
+                    </p>
 
-      <article class="resource-card">
+                    <button class="resource-button"
+                        onclick="abrirRecurso('valores')">
+                        Abrir ficha
+                    </button>
+                </div>
 
-        <div class="resource-cover cover-03">
+            </article>
 
-          <div class="cover-top">
-            <span>Helena Mata</span>
-            <span class="cover-number">03</span>
-          </div>
 
-          <div class="cover-symbol">∞</div>
+            <article class="resource-card">
 
-          <div class="cover-main">
-            <h3>Defusión cognitiva</h3>
-            <p>Una nueva relación con los pensamientos</p>
-          </div>
+                <div class="resource-cover">
+                    <span class="resource-brand">Helena Mata | Psicología</span>
+                    <h3>Necesidades emocionales</h3>
+                    <small>Reconocimiento y reflexión personal</small>
+                </div>
 
-          <div class="cover-bottom">
-            <span>Psicología · ACT</span>
-            <span>Material educativo</span>
-          </div>
+                <div class="resource-info">
+                    <p>
+      class="resource-card">
 
-        </div>
+                <div class="resource-cover">
+                    <span class="resource-brand">Helena Mata | Psicología</span>
+                    <h3>Registro de pensamientos</h3>
+                    <small>Situación · Pensamiento · Emoción</small>
+                </div>
 
-        <div class="resource-info">
-          <div class="resource-category">ACT · 03</div>
+                <div class="resource-info">
+                    <p>
+                        Registra situaciones, pensamientos automáticos,
+                        emociones y respuestas alternativas.
+                    </p>
 
-          <p>
-            Aprende a observar los pensamientos como experiencias
-            mentales, sin asumir que necesariamente representan hechos.
-          </p>
+                    <button class="resource-button"
+                        onclick="abrirRecurso('pensamientos')">
+                        Abrir ficha
+                    </button>
+                </div>
 
-          <button class="button-outline"
-            onclick="abrirRecurso('defusion')">
-            Explorar material
-          </button>
-        </div>
+            </article>
 
-      </article>
 
-      <!-- RECURSO 4 -->
+            <article class="resource-card">
 
-      <article class="resource-card">
+                <div class="resource-cover">
+                        Identifica necesidades emocionales y reflexiona
+                        sobre las formas de responder a ellas.
+                    </p>
 
-        <div class="resource-cover cover-04">
+                    <button class="resource-button"
+                        onclick="abrirRecurso('necesidades')">
+                        Abrir ficha
+                    </button>
+                </div>
 
-          <div class="cover-top">
-            <span>Helena Mata</span>
-            <span class="cover-number">04</span>
-          </div>
+            </article>
 
-          <div class="cover-symbol">✳</div>
 
-          <div class="cover-main">
-            <h3>Exploración de valores</h3>
-            <p>Dirección · Significado · Acción</p>
-          </div>
+            <article class="resource-card">
 
-          <div class="cover-bottom">
-            <span>Psicología · ACT</span>
-            <span>Material educativo</span>
-          </div>
+                <div class="resource-cover">
+                    <span class="resource-brand">Helena Mata | Psicología</span>
+                    <h3>Diario emocional</h3>
+                    <small>Observación y regulación emocional</small>
+                </div>
 
-        </div>
+                <div class="resource-info">
+                    <p>
+                        Registra experiencias emocionales, situaciones
+                        asociadas y estrategias de regulación.
+                    </p>
 
-        <div class="resource-info">
-          <div class="resource-category">ACT · 04</div>
+                    <button class="resource-button"
+                        onclick="abrirRecurso('emociones')">
+                        Abrir ficha
+                    </button>
+                </div>
 
-          <p>
-            Reflexiona sobre aquello que da dirección
-            y significado a tus decisiones y acciones.
-          </p>
+            </article>
 
-          <button class="button-outline"
-            onclick="abrirRecurso('valores')">
-            Explorar material
-          </button>
-        </div>
-
-      </article>
-
-      <!-- RECURSO 5 -->
-
-      <article class="resource-card">
-
-        <div class="resource-cover cover-05">
-
-          <div class="cover-top">
-            <span>Helena Mata</span>
-            <span class="cover-number">05</span>
-          </div>
-
-          <div class="cover-symbol">⌘</div>
-
-          <div class="cover-main">
-            <h3>Necesidades emocionales</h3>
-            <p>Comprender para reconocer</p>
-          </div>
-
-          <div class="cover-bottom">
-            <span>Psicología · Esquemas</span>
-            <span>Material educativo</span>
-          </div>
 
         </div>
 
-        <div class="resource-info">
-          <div class="resource-category">ESQUEMAS · 05</div>
-
-          <p>
-            Una introducción a las necesidades emocionales
-            básicas y su relación con el desarrollo psicológico.
-          </p>
-
-          <button class="button-outline"
-            onclick="abrirRecurso('necesidades')">
-            Explorar material
-          </button>
-        </div>
-
-      </article>
-
-      <!-- RECURSO 6 -->
-
-      <article class="resource-card">
-
-        <div class="resource-cover cover-06">
-
-          <div class="cover-top">
-            <span>Helena Mata</span>
-            <span class="cover-number">06</span>
-          </div>
-
-          <div class="cover-symbol">○</div>
-
-          <div class="cover-main">
-            <h3>Diario emocional</h3>
-            <p>Observar · Reconocer · Comprender</p>
-          </div>
-
-          <div class="cover-bottom">
-            <span>Psicología · Emociones</span>
-            <span>Material educativo</span>
-          </div>
-
-        </div>
-
-        <div class="resource-info">
-          <div class="resource-category">REGULACIÓN · 06</div>
-
-          <p>
-            Una herramienta de autoobservación para reconocer
-            emociones, situaciones y estrategias de afrontamiento.
-          </p>
-
-          <button class="button-outline"
-            onclick="abrirRecurso('emociones')">
-            Explorar material
-          </button>
-        </div>
-
-      </article>
-
-    </div>
-
-    <div class="resource-note">
-      <strong>Nota:</strong> Los materiales tienen fines
-      exclusivamente psicoeducativos. No constituyen
-      instrumentos psicométricos, pruebas diagnósticas
-      ni sustituyen una evaluación o intervención psicológica.
-    </div>
-
-    <!-- LIBROS RECOMENDADOS -->
-
-    <div class="book-library">
-
-      <div class="book-heading">
-
-        <div class="eyebrow">Lecturas recomendadas</div>
-
-        <h3>Una biblioteca para profundizar.</h3>
-
-        <p>
-          Una selección de obras de referencia sobre los
-          modelos cognitivo-conductuales, las terapias
-          contextuales y los procesos psicológicos.
+        <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:30px;">
+            Material educativo y de reflexión personal. No constituye
+            una evaluación psicológica ni sustituye un proceso terapéutico.
         </p>
 
-      </div>
-
-      <div class="books-grid">
-
-        <!-- LIBRO 1 -->
-
-        <article class="book-card">
-
-          <div class="book-cover book-01">
-            <span>Psicología clínica</span>
-            <h4>Cognitive Behavior Therapy</h4>
-            <small>Basics and Beyond</small>
-          </div>
-
-          <div class="book-category">TCC · TERAPIA COGNITIVA</div>
-
-          <h4>Cognitive Behavior Therapy: Basics and Beyond</h4>
-
-          <div class="book-author">Judith S. Beck</div>
-
-          <p>
-            Una introducción estructurada a los fundamentos,
-            la conceptualización de casos y las herramientas
-            de la terapia cognitivo-conductual.
-          </p>
-
-        </article>
-
-        <!-- LIBRO 2 -->
-
-        <article class="book-card">
-
-          <div class="book-cover book-02">
-            <span>Terapias contextuales</span>
-            <h4>Get Out of Your Mind and Into Your Life</h4>
-            <small>The New Acceptance and Commitment Therapy</small>
-          </div>
-
-          <div class="book-category">ACT · FLEXIBILIDAD PSICOLÓGICA</div>
-
-          <h4>Get Out of Your Mind and Into Your Life</h4>
-
-          <div class="book-author">Steven C. Hayes y Spencer Smith</div>
-
-          <p>
-            Presenta principios y ejercicios de ACT para
-            explorar la aceptación, la relación con los
-            pensamientos y las acciones orientadas por valores.
-          </p>
-
-        </article>
-
-        <!-- LIBRO 3 -->
-
-        <article class="book-card">
-
-          <div class="book-cover book-03">
-            <span>Terapias contextuales</span>
-            <h4>Learning ACT</h4>
-            <small>An Acceptance and Commitment Therapy Skills-Training Manual</small>
-          </div>
-
-          <div class="book-category">ACT · FORMACIÓN CLÍNICA</div>
-
-          <h4>Learning ACT</h4>
-
-          <div class="book-author">Jason B. Luoma, Steven C. Hayes y Robyn D. Walser</div>
-
-          <p>
-            Manual orientado al aprendizaje de habilidades
-            clínicas y a la aplicación de los procesos
-            centrales de la terapia de aceptación y compromiso.
-          </p>
-
-        </article>
-
-        <!-- LIBRO 4 -->
-
-        <article class="book-card">
-
-          <div class="book-cover book-04">
-            <span>Psicoterapia</span>
-            <h4>Schema Therapy</h4>
-            <small>A Practitioner's Guide</small>
-          </div>
-
-          <div class="book-category">TERAPIA DE ESQUEMAS</div>
-
-          <h4>Schema Therapy: A Practitioner's Guide</h4>
-
-          <div class="book-author">Jeffrey E. Young, Janet S. Klosko y Marjorie E. Weishaar</div>
-
-          <p>
-            Obra de referencia sobre esquemas tempranos,
-            necesidades emocionales, modos y estrategias
-            de intervención en terapia de esquemas.
-          </p>
-
-        </article>
-
-        <!-- LIBRO 5 -->
-
-        <article class="book-card">
-
-          <div class="book-cover book-05">
-            <span>Psicología cognitiva</span>
-            <h4>Cognitive Psychology</h4>
-            <small>A Student's Handbook</small>
-          </div>
-
-          <div class="book-category">COGNICIÓN · PROCESOS MENTALES</div>
-
-          <h4>Cognitive Psychology: A Student's Handbook</h4>
-
-          <div class="book-author">Michael W. Eysenck y Mark T. Keane</div>
-
-          <p>
-            Una revisión amplia de los procesos cognitivos,
-            incluyendo atención, memoria, percepción,
-            lenguaje y pensamiento.
-          </p>
-
-        </article>
-
-        <!-- LIBRO 6 -->
-
-        <article class="book-card">
-
-          <div class="book-cover book-06">
-            <span>Regulación emocional</span>
-            <h4>Emotion Regulation in Psychotherapy</h4>
-            <small>A Practitioner's Guide</small>
-          </div>
-
-          <div class="book-category">EMOCIONES · PSICOTERAPIA</div>
-
-          <h4>Emotion Regulation in Psychotherapy</h4>
-
-          <div class="book-author">Dennis Tirch, Laura Silberstein y Russell A. Caruso</div>
-
-          <p>
-            Explora conceptos y estrategias relacionados
-            con la regulación emocional y su integración
-            en el trabajo psicoterapéutico.
-          </p>
-
-        </article>
-
-      </div>
-
-      <div class="book-note">
-        <strong>Nota bibliográfica:</strong> Esta selección
-        tiene fines educativos y de orientación académica.
-        Los títulos se presentan en sus ediciones originales;
-        la disponibilidad de traducciones y ediciones en español
-        puede variar.
-      </div>
-
     </div>
-
-    <!-- NEUROCOGNITIVA -->
-
-    <div class="neuro-box">
-
-      <div>
-
-        <div class="eyebrow">Proyecto independiente</div>
-
-        <h3>NeuroCognitiva</h3>
-
-        <p>
-          Espacio de actividades y recursos de estimulación
-          cognitiva: memoria, atención, lenguaje, cálculo,
-          orientación y funciones ejecutivas.
-        </p>
-
-      </div>
-
-      <a
-        href="https://helenamata.github.io/neurocognitiva/"
-        class="button"
-        target="_blank"
-        rel="noopener noreferrer">
-        Explorar NeuroCognitiva
-      </a>
-
-    </div>
-
-  </div>
 
 </section>
+
+
+<!-- BIBLIOTECA DE LECTURAS ABIERTAS -->
+
+<section class="section book-library" id="biblioteca">
+
+    <div class="container">
+
+        <div class="book-heading">
+
+            <span class="eyebrow">Biblioteca de acceso abierto</span>
+
+            <h2>Lecturas para profundizar.</h2>
+
+            <p>
+                Libros, manuales y publicaciones académicas disponibles
+                para consulta pública. Selecciona una lectura para abrir
+                el documento completo o acceder a su versión digital.
+            </p>
+
+        </div>
+
+
+        <div class="books-grid">
+
+
+            <!-- LIBRO 1 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <span class="book-cover-label">Psicología general</span>
+                    <span class="book-cover-title">Psychology 2e</span>
+                    <span class="book-cover-author">OPENSTAX</span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">Libro de texto</span>
+
+                    <h3>Psychology 2e</h3>
+
+                    <p class="book-author">
+                        Rose M. Spielman y colaboradores
+                    </p>
+
+                    <p class="book-description">
+                        Manual universitario que aborda aprendizaje,
+                        memoria, desarrollo, personalidad, psicopatología
+                        y otros campos de la psicología.
+                    </p>
+
+                    <span class="book-note">
+                        Inglés · Libro completo · Acceso abierto
+                    </span>
+
+                    <a class="book-button"
+                       href="https://openstax.org/details/books/psychology-2e"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Abrir libro
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- LIBRO 2 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <span class="book-cover-label">Psicología cognitiva</span>
+                    <span class="book-cover-title">Cognitive Foundations</span>
+                    <span class="book-cover-author">OPEN TEXTBOOK</span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">Libro académico</span>
+
+                    <h3>Cognitive Foundations</h3>
+
+                    <p class="book-author">
+                        Editado por Celeste Pilegard
+                    </p>
+
+                    <p class="book-description">
+                        Texto universitario sobre percepción, atención,
+                        memoria, lenguaje, razonamiento y resolución
+                        de problemas.
+                    </p>
+
+                    <span class="book-note">
+                        Inglés · PDF completo · Acceso abierto
+                    </span>
+
+                    <a class="book-button"
+                       href="https://pilegard.github.io/cogfoundations/cogfoundations.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Abrir PDF
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- LIBRO 3 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <span class="book-cover-label">Terapias contextuales</span>
+                    <span class="book-cover-title">Acceptance and Commitment Training</span>
+                    <span class="book-cover-author">TORONTO METROPOLITAN UNIVERSITY</span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">Manual de intervención</span>
+
+                    <h3>Acceptance and Commitment Training</h3>
+
+                    <p class="book-author">
+                        Manual de intervención grupal
+                    </p>
+
+                    <p class="book-description">
+                        Material de formación e intervención basado
+                        en ACT, con fundamentos y actividades
+                        para el trabajo grupal.
+                    </p>
+
+                    <span class="book-note">
+                        Inglés · Manual completo · Acceso abierto
+                    </span>
+
+                    <a class="book-button"
+                       href="https://pressbooks.library.torontomu.ca/strengthinunity/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Leer manual
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- LIBRO 4 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <span class="book-cover-label">Salud mental</span>
+                    <span class="book-cover-title">En tiempos de estrés, haz lo que importa</span>
+                    <span class="book-cover-author">ORGANIZACIÓN MUNDIAL DE LA SALUD</span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">Guía práctica</span>
+
+                    <h3>En tiempos de estrés, haz lo que importa</h3>
+
+                    <p class="book-author">
+                        Organización Mundial de la Salud
+                    </p>
+
+                    <p class="book-description">
+                        Guía ilustrada con estrategias para afrontar
+                        el estrés, trabajar con pensamientos difíciles
+                        y actuar de acuerdo con los propios valores.
+                    </p>
+
+                    <span class="book-note">
+                        Español · PDF completo · Acceso abierto
+                    </span>
+
+                    <a class="book-button"
+                       href="https://cdn.who.int/media/docs/default-source/mental-health/sh-2020-spa-3-web.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Abrir PDF
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- LIBRO 5 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <span class="book-cover-label">Primeros auxilios psicológicos</span>
+                    <span class="book-cover-title">Psychological First Aid</span>
+                    <span class="book-cover-author">WORLD HEALTH ORGANIZATION</span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">Manual de consulta</span>
+
+                    <h3>Psychological First Aid</h3>
+
+                    <p class="book-author">
+                        Organización Mundial de la Salud
+                    </p>
+
+                    <p class="book-description">
+                        Manual orientado a brindar apoyo humano,
+                        práctico y respetuoso a personas que atraviesan
+                        acontecimientos altamente estresantes.
+                    </p>
+
+                    <span class="book-note">
+                        Inglés · PDF completo · Acceso público
+                    </span>
+
+                    <a class="book-button"
+                       href="https://iris.who.int/bitstream/handle/10665/44615/9789241548205_eng.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Abrir PDF
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- LIBRO 6 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <span class="book-cover-label">Psicología cognitiva</span>
+                    <span class="book-cover-title">Instances of Cognition</span>
+                    <span class="book-cover-author">MATTHEW J. C. CRUMP</span>
+                </div>
+
+                <div class="book-info">
+
+                    <span class="book-category">Libro académico abierto</span>
+
+                    <h3>Instances of Cognition</h3>
+
+                    <p class="book-author">
+                        Matthew J. C. Crump
+                    </p>
+
+                    <p class="book-description">
+                        Libro de texto abierto sobre procesos cognitivos,
+                        investigación psicológica y fenómenos
+                        relacionados con la cognición.
+                    </p>
+
+                    <span class="book-note">
+                        Inglés · Libro completo en línea · CC BY-SA
+                    </span>
+
+                    <a class="book-button"
+                       href="https://www.crumplab.com/cognition/textbook/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Leer libro
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NEUROCOGNITIVA -->
+
+<section class="section neuro-section">
+
+    <div class="container">
+
+        <div class="neuro-box">
+
+            <span class="eyebrow">Proyecto complementario</span>
+
+            <h2>NeuroCognitiva</h2>
+
+            <p>
+                Un espacio dedicado a la estimulación cognitiva,
+                los procesos mentales y el desarrollo de actividades
+                para ejercitar distintas funciones cognitivas.
+            </p>
+
+            <a href="https://helenamata.github.io/neurocognitiva/"
+               class="button button-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                Explorar NeuroCognitiva
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
 
 <!-- CONTACTO -->
 
-<section class="contact" id="contacto">
+<section class="section contact" id="contacto">
 
-  <div class="container">
+    <div class="container">
 
-    <div class="eyebrow">Contacto profesional</div>
+        <span class="eyebrow">Contacto profesional</span>
 
-    <h2>
-      La psicología comienza con la curiosidad por comprender.
-    </h2>
+        <h2>Conversemos.</h2>
 
-    <p>
-      Para conocer más sobre mis proyectos, recursos
-      y publicaciones de divulgación psicológica,
-      puedes visitar mi espacio profesional.
-    </p>
+        <p>
+            Para información sobre servicios y actividades profesionales.
+        </p>
 
-    <a
-      class="button"
-      href="https://www.instagram.com/psi.helenamata/"
-      target="_blank"
-      rel="noopener noreferrer">
-      Instagram profesional
-    </a>
+        <div class="contact-links">
 
-  </div>
+            <a href="https://www.instagram.com/psi.helenamata/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button button-primary">
+                Instagram
+            </a>
+
+        </div>
+
+    </div>
 
 </section>
 
-</main>
 
-<!-- VENTANA DE RECURSOS -->
-
-<div class="modal" id="worksheetModal"
-  role="dialog" aria-modal="true"
-  aria-labelledby="modalTitle"
-  onclick="cerrarSiFondo(event)">
-
-  <div class="modal-content">
-
-    <button class="modal-close no-print"
-      onclick="cerrarRecurso()"
-      aria-label="Cerrar">
-      ×
-    </button>
-
-    <div id="modalCategory" class="eyebrow"></div>
-
-    <h2 id="modalTitle"></h2>
-
-    <p id="modalDescription" class="modal-description"></p>
-
-    <div id="modalWorksheet" class="worksheet"></div>
-
-    <div class="worksheet-reminder">
-      Este material es psicoeducativo y está diseñado
-      para la reflexión personal. No constituye una
-      evaluación psicológica ni proporciona un diagnóstico.
-    </div>
-
-    <div class="modal-actions no-print">
-
-      <button class="button" onclick="imprimirRecurso()">
-        Imprimir / Guardar PDF
-      </button>
-
-      <button class="button-outline" onclick="cerrarRecurso()">
-        Cerrar material
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
+<!-- FOOTER -->
 
 <footer>
 
-  <div class="container footer-content">
+    <div class="container">
 
-    <span>© 2026 Helena Mata · Psicología</span>
+        <p>
+            © 2026 <span>Helena Mata | Psicología</span>.
+            Todos los derechos reservados.
+        </p>
 
-    <span>Divulgación y recursos psicoeducativos.</span>
-
-  </div>
+    </div>
 
 </footer>
 
+
+<!-- MODAL DE FICHAS -->
+
+<div class="modal" id="resourceModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close"
+                onclick="cerrarRecurso()"
+                aria-label="Cerrar">
+            ×
+        </button>
+
+        <span class="eyebrow">Helena Mata | Psicología</span>
+
+        <h2 id="modalTitle">Recurso psicoeducativo</h2>
+
+        <p id="modalDescription"></p>
+
+        <div id="modalFields"></div>
+
+        <div class="modal-actions">
+
+            <button class="save-button" onclick="imprimirRecurso()">
+                Imprimir / Guardar PDF
+            </button>
+
+            <button class="close-button" onclick="cerrarRecurso()">
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <script>
 
-/* ==========================================
-   BIBLIOTECA PSICOEDUCATIVA
-========================================== */
+/* MENÚ MÓVIL */
+
+const menuButton = document.getElementById('menuButton');
+const navLinks = document.getElementById('navLinks');
+
+menuButton.addEventListener('click', function() {
+    navLinks.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        navLinks.classList.remove('open');
+    });
+});
+
+
+/* RECURSOS PSICOEDUCATIVOS */
 
 const recursos = {
 
-  distorsiones: {
-
-    categoria: "TCC · Material 01",
-
-    titulo: "Distorsiones cognitivas",
-
-    descripcion:
-      "Las distorsiones cognitivas son patrones de interpretación que pueden influir en la manera en que comprendemos las situaciones. Identificarlas permite examinar nuestros pensamientos con mayor perspectiva.",
-
-    contenido: `
-
-      <h3>Algunos patrones frecuentes</h3>
-
-      <ul>
-        <li><strong>Pensamiento dicotómico:</strong> interpretar las situaciones en extremos, sin considerar puntos intermedios.</li>
-
-        <li><strong>Catastrofización:</strong> anticipar el peor escenario posible.</li>
-
-        <li><strong>Lectura de mente:</strong> asumir que conocemos lo que otras personas piensan.</li>
-
-        <li><strong>Generalización excesiva:</strong> extender una experiencia particular a muchas otras situaciones.</li>
-
-        <li><strong>Filtro mental:</strong> concentrarse en un aspecto negativo y dejar de lado otra información relevante.</li>
-
-        <li><strong>Razonamiento emocional:</strong> interpretar que algo es verdadero porque se siente de determinada manera.</li>
-
-        <li><strong>Personalización:</strong> atribuirse una responsabilidad excesiva por acontecimientos externos.</li>
-
-        <li><strong>Etiquetación:</strong> definirse globalmente a partir de una experiencia o conducta específica.</li>
-      </ul>
-
-      <h3>Ejercicio de reflexión</h3>
-
-      <p>Piensa en una situación reciente en la que hayas experimentado malestar.</p>
-
-      <label>1. ¿Qué ocurrió?</label>
-      <textarea placeholder="Describe brevemente la situación..."></textarea>
-
-      <label>2. ¿Qué pensamiento apareció?</label>
-      <textarea placeholder="Identifica el pensamiento automático..."></textarea>
-
-      <label>3. ¿Qué patrón de interpretación podrías identificar?</label>
-      <textarea placeholder="Explora las posibilidades..."></textarea>
-
-      <label>4. ¿Qué otras explicaciones podrían existir?</label>
-      <textarea placeholder="Considera otras perspectivas..."></textarea>
-
-      <label>5. ¿Qué interpretación sería más equilibrada?</label>
-      <textarea placeholder="Formula una alternativa..."></textarea>
-
-    `
-
-  },
-
-  registro: {
-
-    categoria: "TCC · Material 02",
-
-    titulo: "Registro de pensamientos",
-
-    descripcion:
-      "Una ficha de autoobservación para explorar la relación entre acontecimientos, pensamientos, emociones y comportamientos.",
-
-    contenido: `
-
-      <h3>Instrucciones</h3>
-
-      <p>
-        Selecciona una situación específica y describe
-        lo que ocurrió, procurando diferenciar los hechos
-        de las interpretaciones.
-      </p>
-
-      <label>1. Situación</label>
-      <textarea placeholder="¿Qué ocurrió? ¿Dónde y cuándo?"></textarea>
-
-      <label>2. Pensamiento automático</label>
-      <textarea placeholder="¿Qué pasó por tu mente?"></textarea>
-
-      <label>3. Emoción experimentada</label>
-      <textarea placeholder="¿Qué emoción identificaste?"></textarea>
-
-      <label>4. Intensidad emocional (0–100)</label>
-      <input class="short-answer" type="text" placeholder="Ejemplo: 75">
-
-      <label>5. Respuesta conductual</label>
-      <textarea placeholder="¿Qué hiciste o qué impulso experimentaste?"></textarea>
-
-      <label>6. Evidencia que parece apoyar el pensamiento</label>
-      <textarea placeholder="¿Qué información parece respaldarlo?"></textarea>
-
-      <label>7. Evidencia que podría cuestionarlo</label>
-      <textarea placeholder="¿Qué información no estás considerando?"></textarea>
-
-      <label>8. Pensamiento alternativo</label>
-      <textarea placeholder="Formula una interpretación más equilibrada."></textarea>
-
-      <label>9. ¿Cómo cambia ahora tu emoción?</label>
-      <textarea placeholder="Describe tu experiencia actual."></textarea>
-
-    `
-
-  },
-
-  defusion: {
-
-    categoria: "ACT · Material 03",
-
-    titulo: "Ejercicio de defusión cognitiva",
-
-    descripcion:
-      "La defusión cognitiva es un proceso de ACT que busca modificar la relación con los pensamientos, permitiendo observarlos sin tratarlos automáticamente como hechos o instrucciones.",
-
-    contenido: `
-
-      <h3>Ejercicio: observar un pensamiento</h3>
-
-      <p>
-        Identifica un pensamiento que aparezca con frecuencia
-        y que genere malestar.
-      </p>
-
-      <label>1. Escribe el pensamiento</label>
-      <textarea placeholder="Ejemplo: No voy a poder hacerlo."></textarea>
-
-      <label>2. Observa cómo cambia al introducir esta frase:</label>
-
-      <p>
-        "Estoy teniendo el pensamiento de que..."
-      </p>
-
-      <textarea placeholder="Escribe nuevamente el pensamiento..."></textarea>
-
-      <label>3. Ahora utiliza esta formulación:</label>
-
-      <p>
-        "Me doy cuenta de que estoy teniendo el pensamiento de que..."
-      </p>
-
-      <textarea placeholder="Escribe la nueva formulación..."></textarea>
-
-      <label>4. ¿Qué notas al observar el pensamiento de esta manera?</label>
-      <textarea placeholder="Describe tu experiencia..."></textarea>
-
-      <label>5. ¿Qué acción podrías realizar de acuerdo con lo que valoras?</label>
-      <textarea placeholder="Identifica una acción posible..."></textarea>
-
-      <h3>Una idea para recordar</h3>
-
-      <p>
-        No es necesario eliminar un pensamiento para
-        elegir cómo responder ante él. La defusión busca
-        ampliar las posibilidades de acción.
-      </p>
-
-    `
-
-  },
-
-  valores: {
-
-    categoria: "ACT · Material 04",
-
-    titulo: "Exploración de valores personales",
-
-    descripcion:
-      "Los valores pueden funcionar como direcciones vitales que orientan nuestras acciones. No son metas que se alcanzan definitivamente, sino cualidades de acción que podemos expresar continuamente.",
-
-    contenido: `
-
-      <h3>Explora diferentes áreas de tu vida</h3>
-
-      <p>
-        Reflexiona sobre lo que te gustaría representar
-        en cada una de estas áreas.
-      </p>
-
-      <label>1. Relaciones personales</label>
-      <textarea placeholder="¿Qué tipo de persona quieres ser en tus relaciones?"></textarea>
-
-      <label>2. Desarrollo personal</label>
-      <textarea placeholder="¿Qué cualidades quieres cultivar?"></textarea>
-
-      <label>3. Trabajo y formación</label>
-      <textarea placeholder="¿Qué dirección deseas dar a esta área?"></textarea>
-
-      <label>4. Salud y autocuidado</label>
-      <textarea placeholder="¿Cómo quieres relacionarte con tu bienestar?"></textarea>
-
-      <label>5. Comunidad y entorno</label>
-      <textarea placeholder="¿Qué importancia tiene contribuir a tu entorno?"></textarea>
-
-      <h3>De los valores a la acción</h3>
-
-      <label>¿Qué valor deseas priorizar actualmente?</label>
-      <textarea placeholder="Identifica una dirección importante para ti..."></textarea>
-
-      <label>¿Qué acción pequeña y concreta puedes realizar?</label>
-      <textarea placeholder="Describe una acción posible para esta semana..."></textarea>
-
-      <label>¿Qué obstáculos podrían aparecer?</label>
-      <textarea placeholder="Identifica dificultades internas o externas..."></textarea>
-
-      <label>¿Cómo podrías avanzar incluso si aparece malestar?</label>
-      <textarea placeholder="Explora alternativas..."></textarea>
-
-    `
-
-  },
-
-  necesidades: {
-
-    categoria: "TERAPIA DE ESQUEMAS · Material 05",
-
-    titulo: "Necesidades emocionales",
-
-    descripcion:
-      "La terapia de esquemas reconoce la importancia de las necesidades emocionales básicas durante el desarrollo. Este material ofrece una introducción educativa para reflexionar sobre ellas.",
-
-    contenido: `
-
-      <h3>Necesidades emocionales básicas</h3>
-
-      <ul>
-
-        <li>
-          <strong>Vínculos seguros:</strong>
-          experimentar conexión, cuidado, aceptación y pertenencia.
-        </li>
-
-        <li>
-          <strong>Autonomía y competencia:</strong>
-          desarrollar independencia, confianza y capacidad para actuar.
-        </li>
-
-        <li>
-          <strong>Libertad para expresar necesidades y emociones:</strong>
-          reconocer y comunicar experiencias internas.
-        </li>
-
-        <li>
-          <strong>Espontaneidad y juego:</strong>
-          disponer de espacios para explorar, disfrutar y expresarse.
-        </li>
-
-        <li>
-          <strong>Límites realistas y autocontrol:</strong>
-          desarrollar responsabilidad y regulación conductual.
-        </li>
-
-      </ul>
-
-      <h3>Ejercicio de reflexión</h3>
-
-      <label>1. ¿Qué necesidades consideras importantes en tu vida actual?</label>
-      <textarea placeholder="Reflexiona sobre tus necesidades..."></textarea>
-
-      <label>2. ¿En qué situaciones reconoces que están presentes?</label>
-      <textarea placeholder="Identifica experiencias concretas..."></textarea>
-
-      <label>3. ¿En qué situaciones podrían estar poco atendidas?</label>
-      <textarea placeholder="Describe situaciones sin juzgarte..."></textarea>
-
-      <label>4. ¿Qué podrías hacer para atenderlas de manera saludable?</label>
-      <textarea placeholder="Explora alternativas..."></textarea>
-
-      <p>
-        Las necesidades emocionales no constituyen
-        categorías diagnósticas. Su exploración requiere
-        considerar la historia y el contexto de cada persona.
-      </p>
-
-    `
-
-  },
-
-  emociones: {
-
-    categoria: "REGULACIÓN EMOCIONAL · Material 06",
-
-    titulo: "Diario de observación emocional",
-
-    descripcion:
-      "Una herramienta de autoobservación para reconocer experiencias emocionales, identificar contextos y explorar distintas respuestas.",
-
-    contenido: `
-
-      <h3>Registro de una experiencia emocional</h3>
-
-      <label>1. ¿Qué situación ocurrió?</label>
-      <textarea placeholder="Describe el acontecimiento..."></textarea>
-
-      <label>2. ¿Qué emoción identificaste?</label>
-      <textarea placeholder="Ejemplo: tristeza, enojo, miedo, alegría..."></textarea>
-
-      <label>3. ¿Qué intensidad tuvo? (0–100)</label>
-      <input class="short-answer" type="text" placeholder="Ejemplo: 60">
-
-      <label>4. ¿Qué sensaciones físicas observaste?</label>
-      <textarea placeholder="Describe las sensaciones corporales..."></textarea>
-
-      <label>5. ¿Qué pensamientos aparecieron?</label>
-      <textarea placeholder="Identifica tus pensamientos..."></textarea>
-
-      <label>6. ¿Qué necesidad podría estar relacionada con esta emoción?</label>
-      <textarea placeholder="Explora qué podría estar señalando..."></textarea>
-
-      <label>7. ¿Cómo respondiste ante la experiencia?</label>
-      <textarea placeholder="Describe tu respuesta..."></textarea>
-
-      <label>8. ¿Qué otra respuesta podrías explorar?</label>
-      <textarea placeholder="Considera alternativas de afrontamiento..."></textarea>
-
-      <h3>Reflexión final</h3>
-
-      <p>
-        Las emociones aportan información sobre nuestra
-        experiencia. Reconocerlas no implica actuar
-        automáticamente de acuerdo con ellas.
-      </p>
-
-    `
-
-  }
+    distorsiones: {
+        titulo: 'Identificación de distorsiones cognitivas',
+        descripcion: 'Observa tus interpretaciones y explora otras formas posibles de comprender una situación.',
+        campos: [
+            ['Situación', 'Describe brevemente qué ocurrió.'],
+            ['Pensamiento automático', '¿Qué pasó por tu mente?'],
+            ['Emoción', '¿Qué emoción experimentaste?'],
+            ['Distorsión posible', '¿Identificas alguna interpretación sesgada?'],
+            ['Evidencia a favor', '¿Qué información parece apoyar ese pensamiento?'],
+            ['Evidencia en contra', '¿Qué información podría cuestionarlo?'],
+            ['Interpretación alternativa', '¿Qué otra explicación sería posible?']
+        ]
+    },
+
+    pensamientos: {
+        titulo: 'Registro de pensamientos automáticos',
+        descripcion: 'Registra una experiencia y examina la relación entre situación, pensamiento, emoción y respuesta.',
+        campos: [
+            ['Situación', '¿Qué ocurrió?'],
+            ['Pensamiento automático', '¿Qué pensaste en ese momento?'],
+            ['Emoción', '¿Qué sentiste y con qué intensidad?'],
+            ['Respuesta conductual', '¿Qué hiciste después?'],
+            ['Interpretación alternativa', '¿Qué otra lectura de la situación puedes considerar?'],
+            ['Nueva respuesta', '¿Cómo podrías responder ahora?']
+        ]
+    },
+
+    defusion: {
+        titulo: 'Ejercicio de defusión cognitiva',
+        descripcion: 'Practica observar tus pensamientos como eventos mentales, sin tener que obedecerlos ni eliminarlos.',
+        campos: [
+            ['Pensamiento', 'Escribe el pensamiento que te gustaría observar.'],
+            ['Observar', 'Repite: estoy teniendo el pensamiento de que...'],
+            ['Distancia', '¿Qué cambia al observarlo de esta manera?'],
+            ['Emoción', '¿Qué emoción aparece al tener ese pensamiento?'],
+            ['Acción elegida', '¿Qué acción sería útil aunque el pensamiento siga presente?']
+        ]
+    },
+
+    valores: {
+        titulo: 'Clarificación de valores',
+        descripcion: 'Explora las direcciones vitales que tienen significado para ti y cómo expresarlas mediante acciones.',
+        campos: [
+            ['Área de vida', 'Familia, relaciones, trabajo, salud, aprendizaje u otra.'],
+            ['Valor importante', '¿Qué cualidad deseas representar en esta área?'],
+            ['Significado', '¿Por qué es importante para ti?'],
+            ['Obstáculo', '¿Qué suele dificultar actuar de acuerdo con ese valor?'],
+            ['Acción comprometida', '¿Qué paso pequeño puedes realizar?'],
+            ['Fecha o momento', '¿Cuándo podrías llevarlo a cabo?']
+        ]
+    },
+
+    necesidades: {
+        titulo: 'Exploración de necesidades emocionales',
+        descripcion: 'Reconoce necesidades personales y reflexiona sobre formas saludables de atenderlas.',
+        campos: [
+            ['Experiencia reciente', '¿Qué situación te hizo sentir vulnerable o incómodo?'],
+            ['Emoción', '¿Qué emoción identificas?'],
+            ['Necesidad', '¿Qué necesitabas en ese momento?'],
+            ['Respuesta habitual', '¿Cómo sueles responder cuando aparece esa necesidad?'],
+            ['Alternativa', '¿Qué respuesta podría ayudarte a atenderla?'],
+            ['Apoyo', '¿Qué recursos o personas podrían acompañarte?']
+        ]
+    },
+
+    emociones: {
+        titulo: 'Diario de observación emocional',
+        descripcion: 'Registra tus experiencias emocionales con curiosidad y sin juzgar lo que sientes.',
+        campos: [
+            ['Fecha', 'Registra el día de la experiencia.'],
+            ['Situación', '¿Qué ocurrió?'],
+            ['Emoción principal', '¿Qué emoción identificas?'],
+            ['Intensidad', '¿Qué intensidad tuvo del 0 al 10?'],
+            ['Sensaciones físicas', '¿Qué notaste en tu cuerpo?'],
+            ['Necesidad identificada', '¿Qué necesitabas en ese momento?'],
+            ['Estrategia utilizada', '¿Qué hiciste para responder a la experiencia?'],
+            ['Reflexión', '¿Qué aprendiste de esta experiencia?']
+        ]
+    }
 
 };
 
 
-/* ==========================================
-   FUNCIONES DE LA BIBLIOTECA
-========================================== */
+let recursoActual = null;
 
-function abrirRecurso(id) {
 
-  const recurso = recursos[id];
+function abrirRecurso(tipo) {
 
-  if (!recurso) return;
+    const recurso = recursos[tipo];
 
-  document.getElementById("modalCategory").textContent =
-    recurso.categoria;
+    if (!recurso) return;
 
-  document.getElementById("modalTitle").textContent =
-    recurso.titulo;
+    recursoActual = recurso;
 
-  document.getElementById("modalDescription").textContent =
-    recurso.descripcion;
+    document.getElementById('modalTitle').textContent = recurso.titulo;
 
-  document.getElementById("modalWorksheet").innerHTML =
-    recurso.contenido;
+    document.getElementById('modalDescription').textContent =
+        recurso.descripcion;
 
-  const modal = document.getElementById("worksheetModal");
+    const fieldsContainer = document.getElementById('modalFields');
 
-  modal.classList.add("active");
+    fieldsContainer.innerHTML = '';
 
-  document.body.classList.add("modal-open");
+    recurso.campos.forEach(function(campo, index) {
 
-  document.querySelector(".modal-close").focus();
+        const label = document.createElement('label');
+        label.textContent = campo[0];
+
+        const textarea = document.createElement('textarea');
+        textarea.id = 'respuesta-' + index;
+        textarea.placeholder = campo[1];
+
+        fieldsContainer.appendChild(label);
+        fieldsContainer.appendChild(textarea);
+
+    });
+
+    document.getElementById('resourceModal').classList.add('active');
+
+    document.body.style.overflow = 'hidden';
 
 }
 
 
 function cerrarRecurso() {
 
-  document.getElementById("worksheetModal")
-    .classList.remove("active");
+    document.getElementById('resourceModal').classList.remove('active');
 
-  document.body.classList.remove("modal-open");
-
-}
-
-
-function cerrarSiFondo(event) {
-
-  if (event.target.id === "worksheetModal") {
-    cerrarRecurso();
-  }
+    document.body.style.overflow = '';
 
 }
 
 
 function imprimirRecurso() {
 
-  window.print();
+    if (!recursoActual) return;
+
+    const respuestas = recursoActual.campos.map(function(campo, index) {
+
+        const elemento = document.getElementById('respuesta-' + index);
+
+        return `
+            <div style="margin-bottom:25px;">
+                <h3 style="font-family:Arial;font-size:15px;">
+                    ${escaparHTML(campo[0])}
+                </h3>
+
+                <p style="white-space:pre-wrap;min-height:45px;border-bottom:1px solid #ccc;padding:8px 0;">
+                    ${escaparHTML(elemento.value || '')}
+                </p>
+            </div>
+        `;
+
+    }).join('');
+
+
+    const ventana = window.open('', '_blank');
+
+    if (!ventana) {
+        alert('Permite las ventanas emergentes para guardar tu ficha.');
+        return;
+    }
+
+    ventana.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <title>${escaparHTML(recursoActual.titulo)}</title>
+
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    max-width: 750px;
+                    margin: 50px auto;
+                    padding: 20px;
+                    color: #333;
+                    line-height: 1.6;
+                }
+
+                h1 {
+                    font-family: Georgia, serif;
+                    font-weight: normal;
+                    font-size: 30px;
+                }
+
+                .brand {
+                    letter-spacing: 2px;
+                    font-size: 11px;
+                    color: #77785c;
+                }
+
+                @media print {
+                    body {
+                        margin: 20px;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="brand">HELENA MATA | PSICOLOGÍA</div>
+
+            <h1>${escaparHTML(recursoActual.titulo)}</h1>
+
+            <p>${escaparHTML(recursoActual.descripcion)}</p>
+
+            <hr style="border:0;border-top:1px solid #ddd;margin:25px 0;">
+
+            ${respuestas}
+
+            <p style="font-size:10px;color:#777;margin-top:40px;">
+                Material psicoeducativo. No sustituye una evaluación
+                ni un proceso de atención psicológica.
+            </p>
+
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+
+        </body>
+        </html>
+    `);
+
+    ventana.document.close();
 
 }
 
 
-document.addEventListener("keydown", function(event) {
+function escaparHTML(texto) {
 
-  if (event.key === "Escape") {
-    cerrarRecurso();
-  }
+    return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+
+}
+
+
+/* CERRAR MODAL AL PULSAR FUERA */
+
+document.getElementById('resourceModal').addEventListener('click', function(event) {
+
+    if (event.target === this) {
+        cerrarRecurso();
+    }
+
+});
+
+
+/* CERRAR MODAL CON ESCAPE */
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+        cerrarRecurso();
+    }
 
 });
 
