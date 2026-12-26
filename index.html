@@ -426,15 +426,16 @@ section.content-section {
   margin-top: 18px;
 }
 
+/* PORTADAS DE RECURSOS */
+
 .library-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 22px;
   margin-top: 45px;
-  align-items: start;
+  align-items: stretch;
 }
-
-/* TARJETAS Y PORTADAS CUADRADAS */
 
 .resource-card {
   background: var(--cream);
@@ -442,6 +443,8 @@ section.content-section {
   overflow: hidden;
   transition: .3s;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .resource-card:hover {
@@ -449,11 +452,15 @@ section.content-section {
   transform: translateY(-5px);
 }
 
+/* TODAS LAS PORTADAS TIENEN EL MISMO TAMAÑO */
+
 .resource-cover {
   width: 100%;
   aspect-ratio: 1 / 1;
-  min-height: unset;
-  padding: 25px;
+  height: auto;
+  min-height: 0;
+  flex: 0 0 auto;
+  padding: clamp(17px, 2.2vw, 25px);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -495,6 +502,7 @@ section.content-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -505,37 +513,43 @@ section.content-section {
 .cover-number {
   font-family: 'Playfair Display', serif;
   font-size: 17px;
+  flex-shrink: 0;
 }
 
 .cover-main {
   position: relative;
   z-index: 2;
+  margin: auto 0;
+  padding: 15px 0;
 }
 
 .cover-main h3 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 2.5vw, 34px);
+  font-size: clamp(22px, 2.3vw, 32px);
   line-height: 1.12;
-  max-width: 230px;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .cover-main p {
   font-size: 9px;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-top: 15px;
+  line-height: 1.5;
 }
 
 .cover-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   position: relative;
   z-index: 2;
   border-top: 1px solid currentColor;
   padding-top: 12px;
   font-size: 8px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -553,6 +567,9 @@ section.content-section {
 
 .resource-info {
   padding: 22px 25px 25px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .resource-category {
@@ -560,22 +577,18 @@ section.content-section {
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-}
-
-/* El título aparece únicamente en la portada */
-
-.resource-info h3 {
-  display: none;
+  margin-bottom: 10px;
 }
 
 .resource-info p {
   font-size: 13px;
   color: var(--muted);
-  min-height: 65px;
+  flex: 1;
 }
 
 .resource-info button {
-  margin-top: 15px;
+  margin-top: 18px;
+  align-self: flex-start;
 }
 
 .resource-note {
@@ -587,6 +600,162 @@ section.content-section {
   background: var(--cream);
 }
 
+/* BIBLIOTECA DE LIBROS */
+
+.book-library {
+  margin-top: 95px;
+  padding-top: 70px;
+  border-top: 1px solid var(--line);
+}
+
+.book-heading {
+  max-width: 700px;
+  margin-bottom: 38px;
+}
+
+.book-heading h3 {
+  font-size: clamp(32px, 4vw, 43px);
+  margin-top: 15px;
+}
+
+.book-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: .3s;
+}
+
+.book-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.book-cover {
+  min-height: 220px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 23px;
+}
+
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255,255,255,.45);
+  pointer-events: none;
+}
+
+.book-cover span,
+.book-cover h4 {
+  position: relative;
+  z-index: 1;
+}
+
+.book-cover span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.book-cover h4 {
+  font-size: 25px;
+  line-height: 1.15;
+  max-width: 220px;
+}
+
+.book-cover small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.book-01 {
+  background: #d8d9cd;
+  color: #33372c;
+}
+
+.book-02 {
+  background: #e6ddd2;
+  color: #493e34;
+}
+
+.book-03 {
+  background: #dce2d9;
+  color: #354238;
+}
+
+.book-04 {
+  background: #e7e1d2;
+  color: #494437;
+}
+
+.book-05 {
+  background: #dedbd0;
+  color: #454537;
+}
+
+.book-06 {
+  background: #d9dfdf;
+  color: #354448;
+}
+
+.book-category {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.book-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.25;
+  margin-bottom: 9px;
+}
+
+.book-author {
+  font-size: 11px;
+  color: var(--olive);
+  margin-bottom: 13px;
+  font-weight: 600;
+}
+
+.book-card p {
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+}
+
+.book-note {
+  margin-top: 30px;
+  padding: 18px 20px;
+  background: var(--cream);
+  color: var(--muted);
+  font-size: 11px;
+  border-left: 2px solid var(--gold);
+}
+
 /* NEUROCOGNITIVA */
 
 .neuro-box {
@@ -596,7 +765,7 @@ section.content-section {
   justify-content: space-between;
   align-items: center;
   gap: 30px;
-  margin-top: 50px;
+  margin-top: 65px;
 }
 
 .neuro-box h3 {
@@ -826,8 +995,9 @@ footer {
   }
 
   .cards,
-  .library-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .library-grid,
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .topic-list {
@@ -862,18 +1032,28 @@ footer {
 
   .cards,
   .library-grid,
+  .books-grid,
   .topic-list {
     grid-template-columns: 1fr;
   }
 
   .resource-cover {
     aspect-ratio: 1 / 1;
-    min-height: unset;
+    height: auto;
+    min-height: 0;
     padding: 25px;
+  }
+
+  .cover-main h3 {
+    font-size: clamp(27px, 8vw, 34px);
   }
 
   .resource-info p {
     min-height: unset;
+  }
+
+  .book-cover {
+    min-height: 230px;
   }
 
   .modal {
@@ -948,7 +1128,6 @@ footer {
     margin: 1.5cm;
   }
 }
-
 </style>
 </head>
 
@@ -1567,6 +1746,182 @@ footer {
       exclusivamente psicoeducativos. No constituyen
       instrumentos psicométricos, pruebas diagnósticas
       ni sustituyen una evaluación o intervención psicológica.
+    </div>
+
+    <!-- LIBROS RECOMENDADOS -->
+
+    <div class="book-library">
+
+      <div class="book-heading">
+
+        <div class="eyebrow">Lecturas recomendadas</div>
+
+        <h3>Una biblioteca para profundizar.</h3>
+
+        <p>
+          Una selección de obras de referencia sobre los
+          modelos cognitivo-conductuales, las terapias
+          contextuales y los procesos psicológicos.
+        </p>
+
+      </div>
+
+      <div class="books-grid">
+
+        <!-- LIBRO 1 -->
+
+        <article class="book-card">
+
+          <div class="book-cover book-01">
+            <span>Psicología clínica</span>
+            <h4>Cognitive Behavior Therapy</h4>
+            <small>Basics and Beyond</small>
+          </div>
+
+          <div class="book-category">TCC · TERAPIA COGNITIVA</div>
+
+          <h4>Cognitive Behavior Therapy: Basics and Beyond</h4>
+
+          <div class="book-author">Judith S. Beck</div>
+
+          <p>
+            Una introducción estructurada a los fundamentos,
+            la conceptualización de casos y las herramientas
+            de la terapia cognitivo-conductual.
+          </p>
+
+        </article>
+
+        <!-- LIBRO 2 -->
+
+        <article class="book-card">
+
+          <div class="book-cover book-02">
+            <span>Terapias contextuales</span>
+            <h4>Get Out of Your Mind and Into Your Life</h4>
+            <small>The New Acceptance and Commitment Therapy</small>
+          </div>
+
+          <div class="book-category">ACT · FLEXIBILIDAD PSICOLÓGICA</div>
+
+          <h4>Get Out of Your Mind and Into Your Life</h4>
+
+          <div class="book-author">Steven C. Hayes y Spencer Smith</div>
+
+          <p>
+            Presenta principios y ejercicios de ACT para
+            explorar la aceptación, la relación con los
+            pensamientos y las acciones orientadas por valores.
+          </p>
+
+        </article>
+
+        <!-- LIBRO 3 -->
+
+        <article class="book-card">
+
+          <div class="book-cover book-03">
+            <span>Terapias contextuales</span>
+            <h4>Learning ACT</h4>
+            <small>An Acceptance and Commitment Therapy Skills-Training Manual</small>
+          </div>
+
+          <div class="book-category">ACT · FORMACIÓN CLÍNICA</div>
+
+          <h4>Learning ACT</h4>
+
+          <div class="book-author">Jason B. Luoma, Steven C. Hayes y Robyn D. Walser</div>
+
+          <p>
+            Manual orientado al aprendizaje de habilidades
+            clínicas y a la aplicación de los procesos
+            centrales de la terapia de aceptación y compromiso.
+          </p>
+
+        </article>
+
+        <!-- LIBRO 4 -->
+
+        <article class="book-card">
+
+          <div class="book-cover book-04">
+            <span>Psicoterapia</span>
+            <h4>Schema Therapy</h4>
+            <small>A Practitioner's Guide</small>
+          </div>
+
+          <div class="book-category">TERAPIA DE ESQUEMAS</div>
+
+          <h4>Schema Therapy: A Practitioner's Guide</h4>
+
+          <div class="book-author">Jeffrey E. Young, Janet S. Klosko y Marjorie E. Weishaar</div>
+
+          <p>
+            Obra de referencia sobre esquemas tempranos,
+            necesidades emocionales, modos y estrategias
+            de intervención en terapia de esquemas.
+          </p>
+
+        </article>
+
+        <!-- LIBRO 5 -->
+
+        <article class="book-card">
+
+          <div class="book-cover book-05">
+            <span>Psicología cognitiva</span>
+            <h4>Cognitive Psychology</h4>
+            <small>A Student's Handbook</small>
+          </div>
+
+          <div class="book-category">COGNICIÓN · PROCESOS MENTALES</div>
+
+          <h4>Cognitive Psychology: A Student's Handbook</h4>
+
+          <div class="book-author">Michael W. Eysenck y Mark T. Keane</div>
+
+          <p>
+            Una revisión amplia de los procesos cognitivos,
+            incluyendo atención, memoria, percepción,
+            lenguaje y pensamiento.
+          </p>
+
+        </article>
+
+        <!-- LIBRO 6 -->
+
+        <article class="book-card">
+
+          <div class="book-cover book-06">
+            <span>Regulación emocional</span>
+            <h4>Emotion Regulation in Psychotherapy</h4>
+            <small>A Practitioner's Guide</small>
+          </div>
+
+          <div class="book-category">EMOCIONES · PSICOTERAPIA</div>
+
+          <h4>Emotion Regulation in Psychotherapy</h4>
+
+          <div class="book-author">Dennis Tirch, Laura Silberstein y Russell A. Caruso</div>
+
+          <p>
+            Explora conceptos y estrategias relacionados
+            con la regulación emocional y su integración
+            en el trabajo psicoterapéutico.
+          </p>
+
+        </article>
+
+      </div>
+
+      <div class="book-note">
+        <strong>Nota bibliográfica:</strong> Esta selección
+        tiene fines educativos y de orientación académica.
+        Los títulos se presentan en sus ediciones originales;
+        la disponibilidad de traducciones y ediciones en español
+        puede variar.
+      </div>
+
     </div>
 
     <!-- NEUROCOGNITIVA -->
