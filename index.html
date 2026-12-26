@@ -141,9 +141,18 @@ header {
         radial-gradient(circle at 80% 40%, #d8d3bd, transparent 50%);
 }
 
-.hero-content {
+.hero-inner {
     width: min(1120px, 88%);
     margin: auto;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-content {
+    width: 100%;
+    margin: 0;
     padding: 100px 0;
 }
 
@@ -174,6 +183,56 @@ header {
     flex-wrap: wrap;
     gap: 13px;
     margin-top: 35px;
+}
+
+/* CUADRO DECORATIVO DE PORTADA */
+
+.hero-art {
+    min-height: 450px;
+    background:
+        linear-gradient(145deg, rgba(65,68,53,.12), rgba(65,68,53,.02)),
+        #d9d8ca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-art::before {
+    content: "";
+    width: 280px;
+    height: 380px;
+    border: 1px solid rgba(255,255,255,.8);
+    position: absolute;
+    transform: rotate(12deg);
+}
+
+.hero-art::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(85,86,64,.15);
+    border-radius: 50%;
+}
+
+.art-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #555847;
+    text-align: center;
+    z-index: 1;
+    letter-spacing: 2px;
+}
+
+.art-text small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 15px;
 }
 
 .button {
@@ -329,9 +388,11 @@ header {
     align-items: center;
 }
 
+/* CUADRO DE PERFIL: ESTILO ORIGINAL ELEGANTE */
+
 .profile-panel {
     min-height: 390px;
-    background: #e6e3d7;
+    background: #d9d8ca;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -341,8 +402,10 @@ header {
 
 .profile-initials {
     font-family: 'Playfair Display', serif;
-    font-size: 100px;
-    color: var(--olive);
+    font-size: 45px;
+    font-weight: 400;
+    color: #555847;
+    letter-spacing: 2px;
 }
 
 .profile-text h2 {
@@ -762,6 +825,20 @@ footer span { color: #c3b58e; }
     .nav-links { gap: 13px; }
     .nav-links a { font-size: 10px; }
 
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero-content {
+        padding: 75px 0 25px;
+    }
+
+    .hero-art {
+        min-height: 300px;
+        margin-bottom: 55px;
+    }
+
     .areas-grid,
     .models-grid,
     .resources-grid,
@@ -795,6 +872,13 @@ footer span { color: #c3b58e; }
     .nav-links a { font-size: 13px; padding: 5px 0; }
 
     .hero { min-height: 530px; }
+
+    .hero h1 { font-size: clamp(43px, 12vw, 60px); }
+
+    .hero-description { font-size: 14px; }
+
+    .hero-art { min-height: 270px; }
+
     .section { padding: 70px 0; }
 
     .areas-grid,
@@ -834,7 +918,7 @@ footer span { color: #c3b58e; }
     .profile-content { grid-template-columns: 1fr; }
 
     .profile-panel { min-height: 250px; }
-    .profile-initials { font-size: 75px; }
+    .profile-initials { font-size: 45px; }
 
     .neuro-box { padding: 35px 20px; }
     .neuro-box h2 { font-size: 32px; }
@@ -879,24 +963,35 @@ footer span { color: #c3b58e; }
 <!-- PORTADA -->
 
 <section class="hero" id="inicio">
-    <div class="hero-content">
-        <span class="eyebrow">Psicología · Comprensión · Transformación</span>
+    <div class="hero-inner">
 
-        <h1>
-            Comprender<br>
-            para <span>transformar.</span>
-        </h1>
+        <div class="hero-content">
+            <span class="eyebrow">Psicología · Comprensión · Transformación</span>
 
-        <p class="hero-description">
-            Un espacio dedicado a la comprensión del comportamiento,
-            los procesos cognitivos y el bienestar psicológico,
-            desde una perspectiva científica, contextual y humana.
-        </p>
+            <h1>
+                Comprender<br>
+                para <span>transformar.</span>
+            </h1>
 
-        <div class="hero-actions">
-            <a href="#enfoque" class="button button-primary">Conocer el enfoque</a>
-            <a href="#recursos" class="button button-outline">Explorar recursos</a>
+            <p class="hero-description">
+                Un espacio dedicado a la comprensión del comportamiento,
+                los procesos cognitivos y el bienestar psicológico,
+                desde una perspectiva científica, contextual y humana.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#enfoque" class="button button-primary">Conocer el enfoque</a>
+                <a href="#recursos" class="button button-outline">Explorar recursos</a>
+            </div>
         </div>
+
+        <div class="hero-art">
+            <div class="art-text">
+                HELENA MATA
+                <small>Psicología</small>
+            </div>
+        </div>
+
     </div>
 </section>
 
@@ -1029,7 +1124,7 @@ footer span { color: #c3b58e; }
 <section class="section profile" id="perfil">
     <div class="container profile-content">
         <div class="profile-panel">
-            <div class="profile-initials">HM</div>
+            <div class="profile-initials">H.M.</div>
         </div>
 
         <div class="profile-text">
@@ -1071,8 +1166,6 @@ footer span { color: #c3b58e; }
 
         <div class="resources-grid">
 
-            <!-- RECURSO 1 -->
-
             <article class="resource-card">
                 <div class="resource-cover">
                     <span class="resource-brand">Helena Mata | Psicología</span>
@@ -1091,8 +1184,6 @@ footer span { color: #c3b58e; }
                     </button>
                 </div>
             </article>
-
-            <!-- RECURSO 2 -->
 
             <article class="resource-card">
                 <div class="resource-cover">
@@ -1113,8 +1204,6 @@ footer span { color: #c3b58e; }
                 </div>
             </article>
 
-            <!-- RECURSO 3 -->
-
             <article class="resource-card">
                 <div class="resource-cover">
                     <span class="resource-brand">Helena Mata | Psicología</span>
@@ -1133,8 +1222,6 @@ footer span { color: #c3b58e; }
                     </button>
                 </div>
             </article>
-
-            <!-- RECURSO 4 -->
 
             <article class="resource-card">
                 <div class="resource-cover">
@@ -1155,8 +1242,6 @@ footer span { color: #c3b58e; }
                 </div>
             </article>
 
-            <!-- RECURSO 5 -->
-
             <article class="resource-card">
                 <div class="resource-cover">
                     <span class="resource-brand">Helena Mata | Psicología</span>
@@ -1175,8 +1260,6 @@ footer span { color: #c3b58e; }
                     </button>
                 </div>
             </article>
-
-            <!-- RECURSO 6 -->
 
             <article class="resource-card">
                 <div class="resource-cover">
