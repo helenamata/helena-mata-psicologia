@@ -431,15 +431,17 @@ section.content-section {
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
   margin-top: 45px;
+  align-items: start;
 }
 
-/* TARJETAS CON PORTADAS */
+/* TARJETAS Y PORTADAS CUADRADAS */
 
 .resource-card {
   background: var(--cream);
   border: 1px solid var(--line);
   overflow: hidden;
   transition: .3s;
+  min-width: 0;
 }
 
 .resource-card:hover {
@@ -448,7 +450,9 @@ section.content-section {
 }
 
 .resource-cover {
-  min-height: 270px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: unset;
   padding: 25px;
   position: relative;
   overflow: hidden;
@@ -510,7 +514,7 @@ section.content-section {
 
 .cover-main h3 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(27px, 3vw, 35px);
+  font-size: clamp(25px, 2.5vw, 34px);
   line-height: 1.12;
   max-width: 230px;
 }
@@ -548,7 +552,7 @@ section.content-section {
 }
 
 .resource-info {
-  padding: 25px;
+  padding: 22px 25px 25px;
 }
 
 .resource-category {
@@ -558,10 +562,10 @@ section.content-section {
   text-transform: uppercase;
 }
 
+/* El título aparece únicamente en la portada */
+
 .resource-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  margin: 12px 0;
+  display: none;
 }
 
 .resource-info p {
@@ -571,7 +575,7 @@ section.content-section {
 }
 
 .resource-info button {
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .resource-note {
@@ -863,7 +867,13 @@ footer {
   }
 
   .resource-cover {
-    min-height: 250px;
+    aspect-ratio: 1 / 1;
+    min-height: unset;
+    padding: 25px;
+  }
+
+  .resource-info p {
+    min-height: unset;
   }
 
   .modal {
@@ -915,6 +925,7 @@ footer {
     padding: 20px;
     margin: 0;
     box-shadow: none;
+    animation: none;
   }
 
   .modal-close,
@@ -1303,7 +1314,7 @@ footer {
 
     <div class="library-grid">
 
-      <!-- PORTADA 1 -->
+      <!-- RECURSO 1 -->
 
       <article class="resource-card">
 
@@ -1329,10 +1340,7 @@ footer {
         </div>
 
         <div class="resource-info">
-
           <div class="resource-category">TCC · 01</div>
-
-          <h3>Distorsiones cognitivas</h3>
 
           <p>
             Explora algunos patrones de pensamiento frecuentes
@@ -1343,12 +1351,11 @@ footer {
             onclick="abrirRecurso('distorsiones')">
             Explorar material
           </button>
-
         </div>
 
       </article>
 
-      <!-- PORTADA 2 -->
+      <!-- RECURSO 2 -->
 
       <article class="resource-card">
 
@@ -1374,10 +1381,7 @@ footer {
         </div>
 
         <div class="resource-info">
-
           <div class="resource-category">TCC · 02</div>
-
-          <h3>Registro de pensamientos</h3>
 
           <p>
             Una ficha para explorar la relación entre situaciones,
@@ -1388,12 +1392,11 @@ footer {
             onclick="abrirRecurso('registro')">
             Explorar material
           </button>
-
         </div>
 
       </article>
 
-      <!-- PORTADA 3 -->
+      <!-- RECURSO 3 -->
 
       <article class="resource-card">
 
@@ -1419,10 +1422,7 @@ footer {
         </div>
 
         <div class="resource-info">
-
           <div class="resource-category">ACT · 03</div>
-
-          <h3>Defusión cognitiva</h3>
 
           <p>
             Aprende a observar los pensamientos como experiencias
@@ -1433,12 +1433,11 @@ footer {
             onclick="abrirRecurso('defusion')">
             Explorar material
           </button>
-
         </div>
 
       </article>
 
-      <!-- PORTADA 4 -->
+      <!-- RECURSO 4 -->
 
       <article class="resource-card">
 
@@ -1464,10 +1463,7 @@ footer {
         </div>
 
         <div class="resource-info">
-
           <div class="resource-category">ACT · 04</div>
-
-          <h3>Exploración de valores</h3>
 
           <p>
             Reflexiona sobre aquello que da dirección
@@ -1478,12 +1474,11 @@ footer {
             onclick="abrirRecurso('valores')">
             Explorar material
           </button>
-
         </div>
 
       </article>
 
-      <!-- PORTADA 5 -->
+      <!-- RECURSO 5 -->
 
       <article class="resource-card">
 
@@ -1509,10 +1504,7 @@ footer {
         </div>
 
         <div class="resource-info">
-
           <div class="resource-category">ESQUEMAS · 05</div>
-
-          <h3>Necesidades emocionales</h3>
 
           <p>
             Una introducción a las necesidades emocionales
@@ -1523,12 +1515,11 @@ footer {
             onclick="abrirRecurso('necesidades')">
             Explorar material
           </button>
-
         </div>
 
       </article>
 
-      <!-- PORTADA 6 -->
+      <!-- RECURSO 6 -->
 
       <article class="resource-card">
 
@@ -1554,10 +1545,7 @@ footer {
         </div>
 
         <div class="resource-info">
-
           <div class="resource-category">REGULACIÓN · 06</div>
-
-          <h3>Diario emocional</h3>
 
           <p>
             Una herramienta de autoobservación para reconocer
@@ -1568,7 +1556,6 @@ footer {
             onclick="abrirRecurso('emociones')">
             Explorar material
           </button>
-
         </div>
 
       </article>
