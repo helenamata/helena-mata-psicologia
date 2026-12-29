@@ -1321,6 +1321,18 @@ footer span { color: #c3b58e; }
     .doc-modal-actions button {
         width: 100%;
     }
+
+    /* ÚNICO AJUSTE: RECTÁNGULOS DE IGUAL ALTURA EN CELULAR */
+
+    .models-grid,
+    .doc-clinica-grid {
+        grid-auto-rows: 1fr;
+    }
+
+    .model-card,
+    .doc-clinica-card {
+        height: 100%;
+    }
 }
 
 @media (max-width: 360px) {
@@ -3117,3 +3129,4 @@ document.getElementById('docClinicaModal').addEventListener('click', function(ev
 
 </body>
 </html>
+
