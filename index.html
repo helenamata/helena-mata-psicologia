@@ -651,6 +651,340 @@ header {
 
 .book-button:hover { background: var(--olive-dark); }
 
+/* DOCUMENTACIÓN CLÍNICA */
+
+.doc-clinica {
+    background: var(--paper);
+}
+
+.doc-clinica-intro {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.doc-clinica-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.doc-clinica-intro p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.doc-clinica-aviso {
+    max-width: 900px;
+    margin: 0 auto 35px;
+    padding: 20px 24px;
+    border-left: 2px solid var(--gold);
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.doc-clinica-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.doc-clinica-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 27px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.doc-clinica-numero {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.doc-clinica-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+.doc-clinica-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    flex: 1;
+}
+
+.doc-clinica-card button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    background: var(--olive);
+    color: white;
+    padding: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background .2s;
+}
+
+.doc-clinica-card button:hover {
+    background: var(--olive-dark);
+}
+
+.doc-clinica-cierre {
+    max-width: 850px;
+    margin: 32px auto 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* MODAL DE DOCUMENTACIÓN CLÍNICA */
+
+.doc-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(30,29,25,.72);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.doc-modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.doc-modal-content {
+    position: relative;
+    background: var(--paper);
+    width: min(850px, 100%);
+    margin: 25px auto;
+    padding: 35px;
+}
+
+.doc-modal-close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.doc-modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 12px 35px 12px 0;
+}
+
+.doc-modal-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.doc-modal-warning {
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
+    padding: 14px 17px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.doc-form-section {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 22px;
+}
+
+.doc-form-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.doc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.doc-form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.doc-form-field.full {
+    grid-column: 1 / -1;
+}
+
+.doc-form-field label {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.doc-form-field input,
+.doc-form-field textarea,
+.doc-form-field select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    padding: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    border-radius: 0;
+}
+
+.doc-form-field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.doc-form-field input:focus,
+.doc-form-field textarea:focus,
+.doc-form-field select:focus {
+    outline: 1px solid var(--olive);
+    border-color: var(--olive);
+}
+
+.doc-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.doc-modal-actions button {
+    flex: 1;
+    min-width: 150px;
+    border: none;
+    padding: 13px 17px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.doc-print-button {
+    background: var(--olive);
+    color: white;
+}
+
+.doc-close-button {
+    background: #e9e6dc;
+    color: var(--ink);
+}
+
+/* HOJA DE IMPRESIÓN DE DOCUMENTACIÓN */
+
+.doc-print-page {
+    display: none;
+}
+
+.doc-print-page h1 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.doc-print-page h2 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 25px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #bbb;
+}
+
+.doc-print-brand {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #555;
+}
+
+.doc-print-description {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.doc-print-field {
+    margin: 12px 0;
+    break-inside: avoid;
+}
+
+.doc-print-label {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.doc-print-value {
+    min-height: 30px;
+    border-bottom: 1px solid #999;
+    padding: 5px 0;
+    font-size: 11px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.doc-print-value.empty {
+    min-height: 42px;
+}
+
+.doc-print-legal {
+    margin-top: 30px;
+    font-size: 9px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.doc-print-signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-top: 55px;
+    break-inside: avoid;
+}
+
+.doc-print-signature {
+    border-top: 1px solid #555;
+    padding-top: 7px;
+    text-align: center;
+    font-size: 10px;
+}
+
 /* NEUROCOGNITIVA */
 
 .neuro-section { background: #e9e7dc; }
@@ -949,12 +1283,92 @@ footer span { color: #c3b58e; }
     .neuro-box h2 { font-size: 32px; }
 
     .modal-content { padding: 28px 20px; }
+
+    .doc-clinica-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .doc-clinica-card {
+        padding: 18px 14px;
+    }
+
+    .doc-clinica-card h3 {
+        font-size: 18px;
+    }
+
+    .doc-modal {
+        padding: 10px;
+    }
+
+    .doc-modal-content {
+        padding: 25px 17px;
+        margin: 10px auto;
+    }
+
+    .doc-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doc-form-field.full {
+        grid-column: auto;
+    }
+
+    .doc-modal-actions {
+        flex-direction: column;
+    }
+
+    .doc-modal-actions button {
+        width: 100%;
+    }
 }
 
 @media (max-width: 360px) {
     .books-grid,
     .resources-grid {
         grid-template-columns: 1fr;
+    }
+
+    .doc-clinica-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* IMPRESIÓN: DOCUMENTACIÓN CLÍNICA */
+
+@media print {
+    body.doc-imprimiendo > * {
+        display: none !important;
+    }
+
+    body.doc-imprimiendo #docClinicaPrint {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        padding: 20px;
+        color: #111;
+        background: white;
+    }
+
+    body.doc-imprimiendo #docClinicaPrint * {
+        visibility: visible !important;
+    }
+
+    body.doc-imprimiendo #docClinicaPrint h1 {
+        font-size: 21px;
+    }
+
+    body.doc-imprimiendo #docClinicaPrint h2 {
+        font-size: 15px;
+    }
+
+    body.doc-imprimiendo #docClinicaPrint .doc-print-value {
+        border-bottom: 1px solid #777;
+    }
+
+    body.doc-imprimiendo #docClinicaPrint .doc-print-legal {
+        font-size: 9px;
     }
 }
 </style>
@@ -985,6 +1399,7 @@ footer span { color: #c3b58e; }
             <a href="#perfil">Perfil</a>
             <a href="#recursos">Recursos</a>
             <a href="#biblioteca">Biblioteca</a>
+            <a href="#documentacion-clinica">Documentación clínica</a>
             <a href="#contacto">Contacto</a>
         </div>
     </nav>
@@ -1318,6 +1733,167 @@ footer span { color: #c3b58e; }
         </p>
     </div>
 </section>
+
+<!-- DOCUMENTACIÓN CLÍNICA -->
+
+<section class="section doc-clinica" id="documentacion-clinica">
+    <div class="container">
+
+        <div class="doc-clinica-intro">
+            <span class="eyebrow">Documentación clínica</span>
+            <h2>Formatos para la atención psicológica.</h2>
+            <p>
+                Herramientas de apoyo documental para la organización
+                de registros de atención psicológica, elaboradas tomando
+                como referencia la NOM-004-SSA3-2012, del expediente clínico.
+            </p>
+        </div>
+
+        <div class="doc-clinica-aviso">
+            <strong>Nota de uso:</strong> estos formatos son modelos orientativos
+            y no constituyen una certificación de cumplimiento normativo.
+            Deben ser revisados, adaptados y utilizados por el profesional
+            responsable y el establecimiento correspondiente. La integración,
+            firma, conservación, confidencialidad y custodia del expediente
+            dependen también de las condiciones reales del servicio y de las
+            disposiciones legales, éticas y administrativas aplicables.
+            No introduzcas datos reales de pacientes en esta página pública.
+        </div>
+
+        <div class="doc-clinica-grid">
+
+            <article class="doc-clinica-card">
+                <span class="doc-clinica-numero">01</span>
+                <h3>Historia clínica psicológica</h3>
+                <p>
+                    Identificación, antecedentes, motivo de consulta,
+                    evaluación, impresión clínica, pronóstico y plan
+                    de intervención.
+                </p>
+                <button onclick="abrirDocumentoClinico('historia')">
+                    Consultar formato
+                </button>
+            </article>
+
+            <article class="doc-clinica-card">
+                <span class="doc-clinica-numero">02</span>
+                <h3>Nota de evolución psicológica</h3>
+                <p>
+                    Registro del seguimiento, evolución clínica,
+                    intervenciones, respuesta del paciente y plan
+                    de atención.
+                </p>
+                <button onclick="abrirDocumentoClinico('evolucion')">
+                    Consultar formato
+                </button>
+            </article>
+
+            <article class="doc-clinica-card">
+                <span class="doc-clinica-numero">03</span>
+                <h3>Consentimiento informado</h3>
+                <p>
+                    Modelo orientativo sobre objetivos, procedimientos,
+                    voluntariedad, confidencialidad, riesgos y condiciones
+                    del servicio psicológico.
+                </p>
+                <button onclick="abrirDocumentoClinico('consentimiento')">
+                    Consultar formato
+                </button>
+            </article>
+
+            <article class="doc-clinica-card">
+                <span class="doc-clinica-numero">04</span>
+                <h3>Atención a niñas, niños y adolescentes</h3>
+                <p>
+                    Identificación, representación legal, autorización,
+                    asentimiento y condiciones de atención a personas
+                    menores de edad.
+                </p>
+                <button onclick="abrirDocumentoClinico('menores')">
+                    Consultar formato
+                </button>
+            </article>
+
+            <article class="doc-clinica-card">
+                <span class="doc-clinica-numero">05</span>
+                <h3>Referencia y canalización</h3>
+                <p>
+                    Motivo de referencia, establecimiento receptor,
+                    resumen clínico, impresión y recomendaciones
+                    de continuidad.
+                </p>
+                <button onclick="abrirDocumentoClinico('referencia')">
+                    Consultar formato
+                </button>
+            </article>
+
+            <article class="doc-clinica-card">
+                <span class="doc-clinica-numero">06</span>
+                <h3>Carátula e índice del expediente</h3>
+                <p>
+                    Identificación del expediente, datos del establecimiento,
+                    organización de documentos y control de registros.
+                </p>
+                <button onclick="abrirDocumentoClinico('indice')">
+                    Consultar formato
+                </button>
+            </article>
+
+        </div>
+
+        <p class="doc-clinica-cierre">
+            Los formatos no sustituyen el expediente clínico completo,
+            el aviso de privacidad ni los procedimientos de resguardo
+            documental del establecimiento. La información clínica debe
+            manejarse con confidencialidad y medidas de seguridad adecuadas.
+        </p>
+
+    </div>
+</section>
+
+<!-- MODAL DE DOCUMENTACIÓN CLÍNICA -->
+
+<div class="doc-modal" id="docClinicaModal" role="dialog"
+     aria-modal="true" aria-labelledby="docClinicaTitulo">
+
+    <div class="doc-modal-content">
+
+        <button class="doc-modal-close"
+                onclick="cerrarDocumentoClinico()"
+                aria-label="Cerrar">
+            ×
+        </button>
+
+        <span class="eyebrow">Helena Mata | Psicología</span>
+
+        <h2 id="docClinicaTitulo">Formato clínico</h2>
+
+        <p class="doc-modal-description" id="docClinicaDescripcion"></p>
+
+        <div class="doc-modal-warning">
+            Formato orientativo. Los campos deben adaptarse al servicio,
+            al establecimiento y a la situación clínica. La información
+            introducida aquí no se transmite ni se almacena en esta página.
+            Para expedientes reales, utiliza medios institucionales
+            autorizados y seguros.
+        </div>
+
+        <div id="docClinicaCampos"></div>
+
+        <div class="doc-modal-actions">
+            <button class="doc-print-button" onclick="imprimirDocumentoClinico()">
+                Imprimir / Guardar PDF
+            </button>
+
+            <button class="doc-close-button" onclick="cerrarDocumentoClinico()">
+                Cerrar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div id="docClinicaPrint" class="doc-print-page"></div>
 
 <!-- BIBLIOTECA DE LECTURAS ABIERTAS -->
 
@@ -1830,6 +2406,709 @@ document.addEventListener('keydown', function(event) {
 
     if (event.key === 'Escape') {
         cerrarRecurso();
+        cerrarDocumentoClinico();
+    }
+
+});
+
+
+/* ==========================================
+   DOCUMENTACIÓN CLÍNICA
+   Formatos orientativos independientes
+   ========================================== */
+
+const documentosClinicos = {
+
+    historia: {
+        titulo: 'Historia clínica psicológica',
+        descripcion: 'Formato orientativo para documentar la información inicial y la evaluación psicológica. Los apartados deben adaptarse a la naturaleza del servicio.',
+        secciones: [
+
+            {
+                titulo: 'I. Identificación del establecimiento y del paciente',
+                campos: [
+                    ['Nombre del establecimiento o consultorio', 'text'],
+                    ['Tipo de establecimiento o servicio', 'text'],
+                    ['Domicilio del establecimiento', 'text'],
+                    ['Nombre completo del paciente', 'text'],
+                    ['Fecha de nacimiento', 'date'],
+                    ['Edad', 'text'],
+                    ['Sexo', 'text'],
+                    ['Domicilio del paciente', 'textarea'],
+                    ['Número de expediente', 'text'],
+                    ['Fecha de elaboración', 'date'],
+                    ['Hora de elaboración', 'time']
+                ]
+            },
+
+            {
+                titulo: 'II. Motivo de consulta y problemática actual',
+                campos: [
+                    ['Motivo de consulta', 'textarea'],
+                    ['Descripción de la problemática actual', 'textarea'],
+                    ['Inicio, evolución y contexto de la problemática', 'textarea'],
+                    ['Tratamientos o atención previa relacionada', 'textarea'],
+                    ['Expectativas y objetivos expresados por el paciente', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'III. Antecedentes heredofamiliares',
+                campos: [
+                    ['Antecedentes familiares relevantes', 'textarea'],
+                    ['Antecedentes familiares de atención psicológica o psiquiátrica, cuando proceda', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'IV. Antecedentes personales',
+                campos: [
+                    ['Antecedentes personales patológicos relevantes', 'textarea'],
+                    ['Antecedentes personales no patológicos', 'textarea'],
+                    ['Antecedentes médicos, medicamentos y tratamientos actuales', 'textarea'],
+                    ['Antecedentes psicológicos y psiquiátricos', 'textarea'],
+                    ['Contexto educativo, laboral, familiar y social relevante', 'textarea'],
+                    ['Otros antecedentes pertinentes', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'V. Exploración y evaluación psicológica',
+                campos: [
+                    ['Observaciones conductuales y actitud durante la entrevista', 'textarea'],
+                    ['Estado mental y funcionamiento psicológico observado', 'textarea'],
+                    ['Procesos cognitivos explorados, cuando corresponda', 'textarea'],
+                    ['Información relevante de otros sistemas o áreas de funcionamiento', 'textarea'],
+                    ['Instrumentos de evaluación utilizados', 'textarea'],
+                    ['Resultados de pruebas, escalas o instrumentos', 'textarea'],
+                    ['Estudios, informes o documentos complementarios', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'VI. Integración clínica',
+                campos: [
+                    ['Síntesis de la información obtenida', 'textarea'],
+                    ['Problemas clínicos identificados', 'textarea'],
+                    ['Impresión diagnóstica o diagnósticos, cuando proceda', 'textarea'],
+                    ['Elementos que sustentan la impresión clínica', 'textarea'],
+                    ['Factores de riesgo y protección pertinentes', 'textarea'],
+                    ['Pronóstico', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'VII. Plan de intervención',
+                campos: [
+                    ['Objetivos de intervención', 'textarea'],
+                    ['Plan terapéutico o indicaciones', 'textarea'],
+                    ['Frecuencia o modalidad de atención propuesta', 'textarea'],
+                    ['Referencias o canalizaciones, si proceden', 'textarea'],
+                    ['Observaciones adicionales', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'VIII. Profesional responsable',
+                campos: [
+                    ['Nombre completo de quien elabora', 'text'],
+                    ['Profesión', 'text'],
+                    ['Cédula profesional, cuando corresponda', 'text'],
+                    ['Firma del profesional responsable', 'text']
+                ]
+            }
+
+        ]
+    },
+
+    evolucion: {
+        titulo: 'Nota de evolución psicológica',
+        descripcion: 'Registro de seguimiento de la atención. Debe elaborarse de acuerdo con la evolución y las características del servicio psicológico.',
+        secciones: [
+
+            {
+                titulo: 'I. Identificación',
+                campos: [
+                    ['Nombre del establecimiento o consultorio', 'text'],
+                    ['Nombre completo del paciente', 'text'],
+                    ['Edad', 'text'],
+                    ['Sexo', 'text'],
+                    ['Número de expediente', 'text'],
+                    ['Fecha de atención', 'date'],
+                    ['Hora de atención', 'time'],
+                    ['Número de sesión', 'text'],
+                    ['Modalidad de atención', 'text']
+                ]
+            },
+
+            {
+                titulo: 'II. Evolución clínica',
+                campos: [
+                    ['Evolución desde la atención anterior', 'textarea'],
+                    ['Cambios relevantes reportados por el paciente', 'textarea'],
+                    ['Situaciones significativas ocurridas durante el periodo', 'textarea'],
+                    ['Observaciones clínicas de la sesión', 'textarea'],
+                    ['Estado actual y funcionamiento relevante', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'III. Intervención psicológica',
+                campos: [
+                    ['Objetivo de la sesión', 'textarea'],
+                    ['Intervenciones y procedimientos realizados', 'textarea'],
+                    ['Técnicas utilizadas', 'textarea'],
+                    ['Respuesta del paciente a la intervención', 'textarea'],
+                    ['Avances, dificultades y aspectos pendientes', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'IV. Integración y seguimiento',
+                campos: [
+                    ['Problemas clínicos identificados o actualizados', 'textarea'],
+                    ['Evaluación de riesgos o necesidades de atención adicional, cuando corresponda', 'textarea'],
+                    ['Impresión clínica o diagnóstica, cuando proceda', 'textarea'],
+                    ['Pronóstico o evolución esperada', 'textarea'],
+                    ['Indicaciones y acuerdos', 'textarea'],
+                    ['Plan para la siguiente sesión', 'textarea'],
+                    ['Referencia o canalización, si procede', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'V. Profesional responsable',
+                campos: [
+                    ['Nombre completo de quien elabora', 'text'],
+                    ['Profesión', 'text'],
+                    ['Cédula profesional, cuando corresponda', 'text'],
+                    ['Firma del profesional responsable', 'text']
+                ]
+            }
+
+        ]
+    },
+
+    consentimiento: {
+        titulo: 'Consentimiento informado para atención psicológica',
+        descripcion: 'Modelo orientativo de información y aceptación del servicio psicológico. Debe adecuarse a la modalidad de atención, al establecimiento y a las circunstancias del caso. No sustituye el aviso de privacidad.',
+        secciones: [
+
+            {
+                titulo: 'I. Identificación',
+                campos: [
+                    ['Nombre del establecimiento o profesional responsable', 'text'],
+                    ['Domicilio o lugar donde se presta el servicio', 'text'],
+                    ['Nombre completo del paciente', 'text'],
+                    ['Fecha', 'date'],
+                    ['Servicio solicitado', 'text'],
+                    ['Modalidad de atención', 'text']
+                ]
+            },
+
+            {
+                titulo: 'II. Información sobre el servicio',
+                campos: [
+                    ['Naturaleza y objetivos de la atención psicológica', 'textarea'],
+                    ['Procedimientos y modelos de intervención que podrían utilizarse', 'textarea'],
+                    ['Duración y frecuencia estimada, cuando pueda determinarse', 'textarea'],
+                    ['Beneficios esperados', 'textarea'],
+                    ['Riesgos, molestias o limitaciones posibles', 'textarea'],
+                    ['Alternativas disponibles, cuando corresponda', 'textarea'],
+                    ['Condiciones de atención y honorarios, cuando corresponda', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'III. Confidencialidad y protección de información',
+                campos: [
+                    ['Condiciones de confidencialidad explicadas', 'textarea'],
+                    ['Límites y excepciones de confidencialidad explicados', 'textarea'],
+                    ['Manejo, acceso y resguardo del expediente', 'textarea'],
+                    ['Información sobre el aviso de privacidad', 'textarea'],
+                    ['Procedimiento para ejercer derechos relacionados con datos personales', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'IV. Voluntariedad y aceptación',
+                campos: [
+                    ['Constancia de que se proporcionó información suficiente', 'textarea'],
+                    ['Constancia de que se permitió formular preguntas', 'textarea'],
+                    ['Dudas planteadas y respuestas proporcionadas', 'textarea'],
+                    ['Aceptación voluntaria del servicio', 'textarea'],
+                    ['Información sobre la posibilidad de solicitar suspensión o terminación', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'V. Firmas',
+                campos: [
+                    ['Nombre completo del paciente', 'text'],
+                    ['Firma del paciente', 'text'],
+                    ['Nombre del representante legal, si corresponde', 'text'],
+                    ['Relación o carácter de representación', 'text'],
+                    ['Firma del representante legal, si corresponde', 'text'],
+                    ['Nombre del profesional responsable', 'text'],
+                    ['Firma del profesional responsable', 'text'],
+                    ['Nombre y firma del testigo 1, cuando corresponda', 'text'],
+                    ['Nombre y firma del testigo 2, cuando corresponda', 'text'],
+                    ['Lugar de firma', 'text'],
+                    ['Fecha y hora de firma', 'text']
+                ]
+            }
+
+        ],
+        aviso: 'Este modelo no implica que todos sus apartados sean exigencias específicas de la NOM-004 para cualquier sesión de psicoterapia. Debe revisarse según el servicio y las obligaciones legales y éticas aplicables. El consentimiento para la atención no sustituye el aviso de privacidad ni, en su caso, el consentimiento relativo al tratamiento de datos personales sensibles.'
+    },
+
+    menores: {
+        titulo: 'Formato de atención psicológica a niñas, niños y adolescentes',
+        descripcion: 'Modelo orientativo para documentar la atención de personas menores de edad. La representación y autorización deben verificarse según las circunstancias jurídicas y familiares. Debe considerarse el derecho del menor a ser escuchado y su asentimiento de acuerdo con su edad y madurez.',
+        secciones: [
+
+            {
+                titulo: 'I. Identificación de la persona menor de edad',
+                campos: [
+                    ['Nombre completo', 'text'],
+                    ['Fecha de nacimiento', 'date'],
+                    ['Edad', 'text'],
+                    ['Domicilio', 'textarea'],
+                    ['Motivo de consulta', 'textarea'],
+                    ['Fecha de primera atención', 'date']
+                ]
+            },
+
+            {
+                titulo: 'II. Datos de madre, padre o representante legal',
+                campos: [
+                    ['Nombre completo de la persona responsable 1', 'text'],
+                    ['Relación con el menor', 'text'],
+                    ['Datos de contacto', 'text'],
+                    ['Nombre completo de la persona responsable 2, si corresponde', 'text'],
+                    ['Relación con el menor', 'text'],
+                    ['Datos de contacto', 'text'],
+                    ['Persona que solicita la atención', 'text'],
+                    ['Documento o fundamento de representación legal', 'textarea'],
+                    ['Información relevante sobre patria potestad, tutela o custodia', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'III. Verificación y autorización',
+                campos: [
+                    ['Documentación revisada para verificar representación o facultades', 'textarea'],
+                    ['Autorización de quien legalmente corresponda', 'textarea'],
+                    ['Situaciones que requieren revisión jurídica o institucional', 'textarea'],
+                    ['Información proporcionada sobre el servicio', 'textarea'],
+                    ['Límites de confidencialidad explicados a responsables y menor', 'textarea'],
+                    ['Asentimiento del menor, según edad y capacidad de comprensión', 'textarea'],
+                    ['Opinión o preferencias expresadas por el menor', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'IV. Evaluación y atención',
+                campos: [
+                    ['Motivo de consulta y antecedentes relevantes', 'textarea'],
+                    ['Contexto familiar, escolar y social pertinente', 'textarea'],
+                    ['Observaciones psicológicas', 'textarea'],
+                    ['Necesidades identificadas', 'textarea'],
+                    ['Plan de intervención', 'textarea'],
+                    ['Acuerdos de seguimiento', 'textarea'],
+                    ['Medidas de protección o canalización, cuando proceda', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'V. Firmas y constancias',
+                campos: [
+                    ['Nombre y firma de madre, padre o representante legal', 'text'],
+                    ['Relación o carácter de representación', 'text'],
+                    ['Nombre y firma del menor, si procede', 'text'],
+                    ['Nombre completo del profesional responsable', 'text'],
+                    ['Profesión y cédula profesional, cuando corresponda', 'text'],
+                    ['Firma del profesional responsable', 'text'],
+                    ['Fecha y lugar', 'text']
+                ]
+            }
+
+        ],
+        aviso: 'La firma de una persona adulta no debe presumirse suficiente sin verificar que tenga facultades legales para autorizar la atención. Este formato no resuelve por sí mismo controversias de patria potestad, custodia o representación. Deben observarse el interés superior de la niñez, la normativa aplicable y los procedimientos institucionales.'
+    },
+
+    referencia: {
+        titulo: 'Nota de referencia y canalización',
+        descripcion: 'Formato orientativo para documentar la referencia o canalización a otro profesional, servicio o establecimiento de atención.',
+        secciones: [
+
+            {
+                titulo: 'I. Identificación de origen y destino',
+                campos: [
+                    ['Nombre del establecimiento que refiere', 'text'],
+                    ['Domicilio del establecimiento de origen', 'text'],
+                    ['Nombre del establecimiento o profesional receptor', 'text'],
+                    ['Servicio o área a la que se refiere', 'text'],
+                    ['Fecha de elaboración', 'date'],
+                    ['Hora de elaboración', 'time']
+                ]
+            },
+
+            {
+                titulo: 'II. Identificación del paciente',
+                campos: [
+                    ['Nombre completo del paciente', 'text'],
+                    ['Edad', 'text'],
+                    ['Sexo', 'text'],
+                    ['Número de expediente', 'text'],
+                    ['Datos de contacto, cuando proceda y sea seguro compartirlos', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'III. Motivo y resumen clínico',
+                campos: [
+                    ['Motivo de referencia o canalización', 'textarea'],
+                    ['Resumen de antecedentes relevantes', 'textarea'],
+                    ['Descripción de la situación actual', 'textarea'],
+                    ['Intervenciones o tratamientos realizados', 'textarea'],
+                    ['Respuesta y evolución observada', 'textarea'],
+                    ['Impresión clínica o diagnóstica, cuando proceda', 'textarea'],
+                    ['Información relevante para continuidad de atención', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'IV. Prioridad y recomendaciones',
+                campos: [
+                    ['Prioridad o nivel de atención solicitado', 'text'],
+                    ['Riesgos o necesidades urgentes identificadas, si corresponde', 'textarea'],
+                    ['Recomendaciones para el servicio receptor', 'textarea'],
+                    ['Documentos o resultados que se anexan', 'textarea'],
+                    ['Información comunicada al paciente o representante', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'V. Profesional que refiere',
+                campos: [
+                    ['Nombre completo', 'text'],
+                    ['Profesión', 'text'],
+                    ['Cédula profesional, cuando corresponda', 'text'],
+                    ['Firma', 'text'],
+                    ['Fecha y hora de elaboración', 'text']
+                ]
+            }
+
+        ],
+        aviso: 'La información compartida debe limitarse a lo pertinente para la continuidad de la atención y realizarse conforme a las reglas de confidencialidad, autorización y protección de datos aplicables.'
+    },
+
+    indice: {
+        titulo: 'Carátula e índice del expediente clínico',
+        descripcion: 'Herramienta de organización documental. Debe integrarse al sistema de identificación, custodia, acceso y conservación del establecimiento responsable.',
+        secciones: [
+
+            {
+                titulo: 'I. Identificación del establecimiento',
+                campos: [
+                    ['Nombre del establecimiento o consultorio', 'text'],
+                    ['Tipo de establecimiento o servicio', 'text'],
+                    ['Domicilio', 'textarea'],
+                    ['Responsable del establecimiento', 'text'],
+                    ['Medio de contacto institucional', 'text']
+                ]
+            },
+
+            {
+                titulo: 'II. Identificación del expediente y paciente',
+                campos: [
+                    ['Número o clave de expediente', 'text'],
+                    ['Nombre completo del paciente', 'text'],
+                    ['Fecha de nacimiento', 'date'],
+                    ['Edad', 'text'],
+                    ['Sexo', 'text'],
+                    ['Domicilio del paciente', 'textarea'],
+                    ['Fecha de apertura del expediente', 'date'],
+                    ['Fecha del último acto de atención, cuando corresponda', 'date']
+                ]
+            },
+
+            {
+                titulo: 'III. Índice de documentos',
+                campos: [
+                    ['Historia clínica: fecha y ubicación', 'textarea'],
+                    ['Notas de evolución: fechas y ubicación', 'textarea'],
+                    ['Consentimientos y constancias aplicables', 'textarea'],
+                    ['Evaluaciones, instrumentos e informes', 'textarea'],
+                    ['Referencias, canalizaciones y contrarreferencias', 'textarea'],
+                    ['Otros documentos incorporados', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'IV. Control y resguardo',
+                campos: [
+                    ['Responsable de integración y custodia', 'text'],
+                    ['Ubicación o sistema de resguardo autorizado', 'textarea'],
+                    ['Medidas de control de acceso', 'textarea'],
+                    ['Medidas de seguridad y confidencialidad', 'textarea'],
+                    ['Aviso de privacidad aplicable y ubicación', 'textarea'],
+                    ['Registro de transferencias o entregas autorizadas', 'textarea'],
+                    ['Observaciones de conservación documental', 'textarea']
+                ]
+            },
+
+            {
+                titulo: 'V. Control de revisión',
+                campos: [
+                    ['Nombre de quien integra o actualiza el índice', 'text'],
+                    ['Fecha de actualización', 'date'],
+                    ['Firma o constancia de revisión', 'text']
+                ]
+            }
+
+        ],
+        aviso: 'La NOM-004-SSA3-2012 establece un periodo mínimo de conservación del expediente clínico de cinco años contados a partir del último acto médico. La aplicación de esta regla debe revisarse junto con las disposiciones vigentes y las políticas del establecimiento. El índice no sustituye los documentos que integran el expediente.'
+    }
+
+};
+
+let documentoClinicoActual = null;
+
+
+/* CREAR CAMPOS DEL FORMULARIO */
+
+function crearCampoDocumentoClinico(campo, indice, seccionIndice) {
+
+    const contenedor = document.createElement('div');
+    contenedor.className = 'doc-form-field';
+
+    const esTextoLargo = campo[1] === 'textarea';
+
+    if (esTextoLargo) {
+        contenedor.classList.add('full');
+    }
+
+    const etiqueta = document.createElement('label');
+    etiqueta.textContent = campo[0];
+
+    const id = 'doc-campo-' + seccionIndice + '-' + indice;
+
+    etiqueta.setAttribute('for', id);
+
+    let entrada;
+
+    if (esTextoLargo) {
+        entrada = document.createElement('textarea');
+        entrada.placeholder = 'Escribe aquí...';
+    } else {
+        entrada = document.createElement('input');
+        entrada.type = campo[1] || 'text';
+    }
+
+    entrada.id = id;
+    entrada.name = id;
+    entrada.autocomplete = 'off';
+
+    contenedor.appendChild(etiqueta);
+    contenedor.appendChild(entrada);
+
+    return contenedor;
+
+}
+
+
+/* ABRIR FORMATO CLÍNICO */
+
+function abrirDocumentoClinico(tipo) {
+
+    const documento = documentosClinicos[tipo];
+
+    if (!documento) return;
+
+    documentoClinicoActual = documento;
+
+    document.getElementById('docClinicaTitulo').textContent =
+        documento.titulo;
+
+    document.getElementById('docClinicaDescripcion').textContent =
+        documento.descripcion;
+
+    const contenedor = document.getElementById('docClinicaCampos');
+
+    contenedor.innerHTML = '';
+
+    documento.secciones.forEach(function(seccion, seccionIndice) {
+
+        const bloque = document.createElement('section');
+        bloque.className = 'doc-form-section';
+
+        const titulo = document.createElement('h3');
+        titulo.textContent = seccion.titulo;
+
+        const grid = document.createElement('div');
+        grid.className = 'doc-form-grid';
+
+        seccion.campos.forEach(function(campo, indice) {
+
+            grid.appendChild(
+                crearCampoDocumentoClinico(campo, indice, seccionIndice)
+            );
+
+        });
+
+        bloque.appendChild(titulo);
+        bloque.appendChild(grid);
+
+        contenedor.appendChild(bloque);
+
+    });
+
+    document.getElementById('docClinicaModal').classList.add('active');
+
+    document.body.style.overflow = 'hidden';
+
+}
+
+
+/* CERRAR FORMATO CLÍNICO */
+
+function cerrarDocumentoClinico() {
+
+    const modal = document.getElementById('docClinicaModal');
+
+    if (modal) {
+        modal.classList.remove('active');
+    }
+
+    document.body.style.overflow = '';
+
+}
+
+
+/* OBTENER RESPUESTAS DEL FORMATO */
+
+function obtenerRespuestasDocumentoClinico() {
+
+    if (!documentoClinicoActual) return [];
+
+    return documentoClinicoActual.secciones.map(function(seccion, seccionIndice) {
+
+        return {
+            titulo: seccion.titulo,
+            campos: seccion.campos.map(function(campo, indice) {
+
+                const id = 'doc-campo-' + seccionIndice + '-' + indice;
+                const elemento = document.getElementById(id);
+
+                return {
+                    nombre: campo[0],
+                    valor: elemento ? elemento.value : ''
+                };
+
+            })
+        };
+
+    });
+
+}
+
+
+/* CONSTRUIR DOCUMENTO PARA IMPRESIÓN */
+
+function imprimirDocumentoClinico() {
+
+    if (!documentoClinicoActual) return;
+
+    const respuestas = obtenerRespuestasDocumentoClinico();
+
+    const contenedor = document.getElementById('docClinicaPrint');
+
+    let html = `
+        <div class="doc-print-brand">HELENA MATA | PSICOLOGÍA</div>
+
+        <h1>${escaparHTML(documentoClinicoActual.titulo)}</h1>
+
+        <p class="doc-print-description">
+            ${escaparHTML(documentoClinicoActual.descripcion)}
+        </p>
+
+        <hr style="border:0;border-top:1px solid #aaa;margin:18px 0;">
+    `;
+
+    respuestas.forEach(function(seccion) {
+
+        html += `<h2>${escaparHTML(seccion.titulo)}</h2>`;
+
+        seccion.campos.forEach(function(campo) {
+
+            const valor = campo.valor.trim();
+
+            html += `
+                <div class="doc-print-field">
+                    <span class="doc-print-label">
+                        ${escaparHTML(campo.nombre)}
+                    </span>
+
+                    <div class="doc-print-value ${valor ? '' : 'empty'}">
+                        ${valor ? escaparHTML(valor) : '&nbsp;'}
+                    </div>
+                </div>
+            `;
+
+        });
+
+    });
+
+    html += `
+        <div class="doc-print-legal">
+            <strong>Nota de uso:</strong>
+            Formato orientativo. Debe ser revisado y adaptado por el
+            profesional responsable y el establecimiento correspondiente.
+            Su utilización no garantiza por sí misma el cumplimiento de la
+            NOM-004-SSA3-2012 ni sustituye las obligaciones legales,
+            éticas, de confidencialidad, protección de datos y conservación
+            documental que correspondan.
+            ${documentoClinicoActual.aviso
+                ? '<br><br>' + escaparHTML(documentoClinicoActual.aviso)
+                : ''}
+        </div>
+
+        <div class="doc-print-signatures">
+            <div class="doc-print-signature">
+                Nombre y firma del profesional responsable
+            </div>
+            <div class="doc-print-signature">
+                Fecha de elaboración
+            </div>
+        </div>
+    `;
+
+    contenedor.innerHTML = html;
+
+    document.body.classList.add('doc-imprimiendo');
+
+    window.print();
+
+}
+
+
+/* RESTAURAR PÁGINA DESPUÉS DE IMPRIMIR */
+
+window.addEventListener('afterprint', function() {
+
+    document.body.classList.remove('doc-imprimiendo');
+
+});
+
+
+/* CERRAR MODAL CLÍNICO AL PULSAR FUERA */
+
+document.getElementById('docClinicaModal').addEventListener('click', function(event) {
+
+    if (event.target === this) {
+        cerrarDocumentoClinico();
     }
 
 });
