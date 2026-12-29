@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
+<!-- Generación de PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <style>
 :root {
     --cream: #f7f5ef;
@@ -2462,7 +2465,7 @@ document.addEventListener('keydown', function(event) {
 
 /* ==========================================
    DOCUMENTACIÓN CLÍNICA
-   Formatos orientativos independientes
+   Descarga automática de formatos PDF
    ========================================== */
 
 const documentosClinicos = {
@@ -2922,52 +2925,8 @@ const documentosClinicos = {
 
 };
 
-let documentoClinicoActual = null;
 
-
-/* CREAR CAMPOS DEL FORMULARIO */
-
-function crearCampoDocumentoClinico(campo, indice, seccionIndice) {
-
-    const contenedor = document.createElement('div');
-    contenedor.className = 'doc-form-field';
-
-    const esTextoLargo = campo[1] === 'textarea';
-
-    if (esTextoLargo) {
-        contenedor.classList.add('full');
-    }
-
-    const etiqueta = document.createElement('label');
-    etiqueta.textContent = campo[0];
-
-    const id = 'doc-campo-' + seccionIndice + '-' + indice;
-
-    etiqueta.setAttribute('for', id);
-
-    let entrada;
-
-    if (esTextoLargo) {
-        entrada = document.createElement('textarea');
-        entrada.placeholder = 'Escribe aquí...';
-    } else {
-        entrada = document.createElement('input');
-        entrada.type = campo[1] || 'text';
-    }
-
-    entrada.id = id;
-    entrada.name = id;
-    entrada.autocomplete = 'off';
-
-    contenedor.appendChild(etiqueta);
-    contenedor.appendChild(entrada);
-
-    return contenedor;
-
-}
-
-
-/* ABRIR FORMATO CLÍNICO */
+/* DESCARGA AUTOMÁTICA DEL PDF */
 
 function abrirDocumentoClinico(tipo) {
 
@@ -2975,52 +2934,279 @@ function abrirDocumentoClinico(tipo) {
 
     if (!documento) return;
 
-    documentoClinicoActual = documento;
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('No fue posible cargar el generador de PDF. Verifica tu conexión e inténtalo nuevamente.');
+        return;
+    }
 
-    document.getElementById('docClinicaTitulo').textContent =
-        documento.titulo;
+    const { jsPDF } = window.jspdf;
 
-    document.getElementById('docClinicaDescripcion').textContent =
-        documento.descripcion;
+    const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4'
+    });
 
-    const contenedor = document.getElementById('docClinicaCampos');
+    const anchoPagina = pdf.internal.pageSize.getWidth();
+    const altoPagina = pdf.internal.pageSize.getHeight();
 
-    contenedor.innerHTML = '';
+    const margen = 18;
+    const anchoUtil = anchoPagina - margen * 2;
 
-    documento.secciones.forEach(function(seccion, seccionIndice) {
+    let y = 20;
 
-        const bloque = document.createElement('section');
-        bloque.className = 'doc-form-section';
+    function comprobarEspacio(alturaNecesaria) {
 
-        const titulo = document.createElement('h3');
-        titulo.textContent = seccion.titulo;
+        if (y + alturaNecesaria > altoPagina - 18) {
+            pdf.addPage();
+            y = 20;
+        }
 
-        const grid = document.createElement('div');
-        grid.className = 'doc-form-grid';
+    }
 
-        seccion.campos.forEach(function(campo, indice) {
+    function agregarTexto(texto, opciones = {}) {
 
-            grid.appendChild(
-                crearCampoDocumentoClinico(campo, indice, seccionIndice)
+        const tamano = opciones.tamano || 10;
+        const negrita = opciones.negrita || false;
+        const espacioDespues = opciones.espacioDespues || 4;
+
+        pdf.setFont('helvetica', negrita ? 'bold' : 'normal');
+        pdf.setFontSize(tamano);
+
+        const lineas = pdf.splitTextToSize(
+            String(texto),
+            anchoUtil
+        );
+
+        const alturaLinea = tamano * 0.45;
+        const alturaTexto = lineas.length * alturaLinea;
+
+        comprobarEspacio(alturaTexto + espacioDespues);
+
+        pdf.text(lineas, margen, y);
+
+        y += alturaTexto + espacioDespues;
+
+    }
+
+    function agregarCampo(nombre, tipoCampo) {
+
+        const esTextoLargo = tipoCampo === 'textarea';
+
+        comprobarEspacio(esTextoLargo ? 25 : 16);
+
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(9);
+
+        const nombreLineas = pdf.splitTextToSize(
+            nombre,
+            anchoUtil
+        );
+
+        pdf.text(nombreLineas, margen, y);
+
+        y += nombreLineas.length * 4.2 + 3;
+
+        const alturaLinea = esTextoLargo ? 18 : 7;
+
+        comprobarEspacio(alturaLinea + 5);
+
+        pdf.setDrawColor(170, 170, 170);
+        pdf.setLineWidth(0.25);
+
+        if (esTextoLargo) {
+
+            pdf.line(
+                margen,
+                y + alturaLinea,
+                anchoPagina - margen,
+                y + alturaLinea
             );
 
+            pdf.line(
+                margen,
+                y + alturaLinea + 5,
+                anchoPagina - margen,
+                y + alturaLinea + 5
+            );
+
+        } else {
+
+            pdf.line(
+                margen,
+                y + alturaLinea,
+                anchoPagina - margen,
+                y + alturaLinea
+            );
+
+        }
+
+        y += alturaLinea + 8;
+
+    }
+
+    /* ENCABEZADO */
+
+    pdf.setTextColor(85, 86, 64);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9);
+
+    pdf.text(
+        'HELENA MATA | PSICOLOGÍA',
+        margen,
+        y
+    );
+
+    y += 12;
+
+    pdf.setTextColor(45, 45, 40);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(19);
+
+    const tituloLineas = pdf.splitTextToSize(
+        documento.titulo,
+        anchoUtil
+    );
+
+    comprobarEspacio(tituloLineas.length * 9 + 5);
+
+    pdf.text(tituloLineas, margen, y);
+
+    y += tituloLineas.length * 9 + 5;
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(9);
+    pdf.setTextColor(95, 95, 90);
+
+    const descripcionLineas = pdf.splitTextToSize(
+        documento.descripcion,
+        anchoUtil
+    );
+
+    pdf.text(descripcionLineas, margen, y);
+
+    y += descripcionLineas.length * 4.5 + 7;
+
+    pdf.setDrawColor(180, 180, 170);
+    pdf.line(margen, y, anchoPagina - margen, y);
+
+    y += 8;
+
+    /* SECCIONES Y CAMPOS EN BLANCO */
+
+    documento.secciones.forEach(function(seccion) {
+
+        comprobarEspacio(18);
+
+        pdf.setTextColor(85, 86, 64);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(11);
+
+        const tituloSeccion = pdf.splitTextToSize(
+            seccion.titulo,
+            anchoUtil
+        );
+
+        comprobarEspacio(tituloSeccion.length * 5 + 7);
+
+        pdf.text(tituloSeccion, margen, y);
+
+        y += tituloSeccion.length * 5 + 5;
+
+        seccion.campos.forEach(function(campo) {
+            agregarCampo(campo[0], campo[1]);
         });
 
-        bloque.appendChild(titulo);
-        bloque.appendChild(grid);
-
-        contenedor.appendChild(bloque);
+        y += 3;
 
     });
 
-    document.getElementById('docClinicaModal').classList.add('active');
+    /* AVISO LEGAL */
 
-    document.body.style.overflow = 'hidden';
+    comprobarEspacio(40);
+
+    y += 5;
+
+    pdf.setDrawColor(180, 180, 170);
+    pdf.line(margen, y, anchoPagina - margen, y);
+
+    y += 8;
+
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8);
+    pdf.setTextColor(80, 80, 75);
+
+    pdf.text('NOTA DE USO', margen, y);
+
+    y += 5;
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8);
+
+    const textoLegal =
+        'Formato orientativo. Debe ser revisado y adaptado por el profesional responsable y el establecimiento correspondiente. Su utilización no garantiza por sí misma el cumplimiento de la NOM-004-SSA3-2012 ni sustituye las obligaciones legales, éticas, de confidencialidad, protección de datos y conservación documental que correspondan.';
+
+    const legalLineas = pdf.splitTextToSize(
+        textoLegal,
+        anchoUtil
+    );
+
+    comprobarEspacio(legalLineas.length * 4 + 12);
+
+    pdf.text(legalLineas, margen, y);
+
+    y += legalLineas.length * 4 + 5;
+
+    if (documento.aviso) {
+
+        const avisoLineas = pdf.splitTextToSize(
+            documento.aviso,
+            anchoUtil
+        );
+
+        comprobarEspacio(avisoLineas.length * 4 + 8);
+
+        pdf.text(avisoLineas, margen, y);
+
+    }
+
+    /* NÚMERO DE PÁGINA */
+
+    const totalPaginas = pdf.internal.getNumberOfPages();
+
+    for (let pagina = 1; pagina <= totalPaginas; pagina++) {
+
+        pdf.setPage(pagina);
+
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(8);
+        pdf.setTextColor(120, 120, 110);
+
+        pdf.text(
+            'Helena Mata | Psicología',
+            margen,
+            altoPagina - 9
+        );
+
+        pdf.text(
+            'Página ' + pagina + ' de ' + totalPaginas,
+            anchoPagina - margen,
+            altoPagina - 9,
+            { align: 'right' }
+        );
+
+    }
+
+    /* DESCARGA DIRECTA */
+
+    const nombreArchivo = tipo + '-helena-mata.pdf';
+
+    pdf.save(nombreArchivo);
 
 }
 
 
-/* CERRAR FORMATO CLÍNICO */
+/* CIERRE DEL MODAL CLÍNICO */
 
 function cerrarDocumentoClinico() {
 
@@ -3033,122 +3219,6 @@ function cerrarDocumentoClinico() {
     document.body.style.overflow = '';
 
 }
-
-
-/* OBTENER RESPUESTAS DEL FORMATO */
-
-function obtenerRespuestasDocumentoClinico() {
-
-    if (!documentoClinicoActual) return [];
-
-    return documentoClinicoActual.secciones.map(function(seccion, seccionIndice) {
-
-        return {
-            titulo: seccion.titulo,
-            campos: seccion.campos.map(function(campo, indice) {
-
-                const id = 'doc-campo-' + seccionIndice + '-' + indice;
-                const elemento = document.getElementById(id);
-
-                return {
-                    nombre: campo[0],
-                    valor: elemento ? elemento.value : ''
-                };
-
-            })
-        };
-
-    });
-
-}
-
-
-/* CONSTRUIR DOCUMENTO PARA IMPRESIÓN */
-
-function imprimirDocumentoClinico() {
-
-    if (!documentoClinicoActual) return;
-
-    const respuestas = obtenerRespuestasDocumentoClinico();
-
-    const contenedor = document.getElementById('docClinicaPrint');
-
-    let html = `
-        <div class="doc-print-brand">HELENA MATA | PSICOLOGÍA</div>
-
-        <h1>${escaparHTML(documentoClinicoActual.titulo)}</h1>
-
-        <p class="doc-print-description">
-            ${escaparHTML(documentoClinicoActual.descripcion)}
-        </p>
-
-        <hr style="border:0;border-top:1px solid #aaa;margin:18px 0;">
-    `;
-
-    respuestas.forEach(function(seccion) {
-
-        html += `<h2>${escaparHTML(seccion.titulo)}</h2>`;
-
-        seccion.campos.forEach(function(campo) {
-
-            const valor = campo.valor.trim();
-
-            html += `
-                <div class="doc-print-field">
-                    <span class="doc-print-label">
-                        ${escaparHTML(campo.nombre)}
-                    </span>
-
-                    <div class="doc-print-value ${valor ? '' : 'empty'}">
-                        ${valor ? escaparHTML(valor) : '&nbsp;'}
-                    </div>
-                </div>
-            `;
-
-        });
-
-    });
-
-    html += `
-        <div class="doc-print-legal">
-            <strong>Nota de uso:</strong>
-            Formato orientativo. Debe ser revisado y adaptado por el
-            profesional responsable y el establecimiento correspondiente.
-            Su utilización no garantiza por sí misma el cumplimiento de la
-            NOM-004-SSA3-2012 ni sustituye las obligaciones legales,
-            éticas, de confidencialidad, protección de datos y conservación
-            documental que correspondan.
-            ${documentoClinicoActual.aviso
-                ? '<br><br>' + escaparHTML(documentoClinicoActual.aviso)
-                : ''}
-        </div>
-
-        <div class="doc-print-signatures">
-            <div class="doc-print-signature">
-                Nombre y firma del profesional responsable
-            </div>
-            <div class="doc-print-signature">
-                Fecha de elaboración
-            </div>
-        </div>
-    `;
-
-    contenedor.innerHTML = html;
-
-    document.body.classList.add('doc-imprimiendo');
-
-    window.print();
-
-}
-
-
-/* RESTAURAR PÁGINA DESPUÉS DE IMPRIMIR */
-
-window.addEventListener('afterprint', function() {
-
-    document.body.classList.remove('doc-imprimiendo');
-
-});
 
 
 /* CERRAR MODAL CLÍNICO AL PULSAR FUERA */
